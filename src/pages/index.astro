@@ -24,7 +24,7 @@ const projectGroups = [
   { name: 'AI 与实验项目', slugs: ['modular-ai-robot-kit'] },
 ].map(({ name, slugs }) => ({ name, projects: slugs.flatMap((slug) => getProject(slug) ?? []) }));
 ---
-<BaseLayout title="i2kai / 爱二开网" description={siteMeta.description}>
+<BaseLayout description={siteMeta.description}>
   <section class="home-intro" aria-labelledby="home-title">
     <div class="home-person">
       <img class="home-avatar" src="/images/site/laoluo-256.webp" alt="老罗" width="84" height="84" decoding="async" />

@@ -1,6 +1,8 @@
 // 站点元信息
 export const siteMeta = {
-  name: '爱二开网',
+  name: '落落在厦技术分享站',
+  filingDomain: 'i2kai.top',
+  filingNumber: '闽ICP备2022003862号-5',
   title: '记录技术，分享开源，动手创造。',
   description: '这里记录软件开发、开源项目、硬件制作、AI、物联网，以及各种有意思的技术实践。',
 };
@@ -8,7 +10,6 @@ export const siteMeta = {
 // SEO 元数据常量
 export const seoMeta = {
   siteUrl: 'https://i2kai.com',
-  siteName: '爱二开网',
   author: '罗耀生',
   keywords: '创客, DIY, 生活改造, 开放设计, i2kai, 罗耀生, 物联网架构, 智慧城市, 独立开发者, 开源项目, 项目展示, BLE, IoT, 桌面工具, Smart BLE, RedisPilot',
   themeColor: '#FFFFFF',
@@ -21,7 +22,7 @@ export const personalInfo = {
   alias: 'i2kai',
   nickname: '老罗',
   title: '物联网架构专家 / 全栈开发者',
-  bio: '12年+全栈技术开发与管理经验。专注于物联网技术架构、智慧城市解决方案和分布式系统开发，致力于用技术创新解决实际问题。',
+  bio: '我有 12 年以上的全栈开发经历。这里记录我做桌面工具、研究蓝牙和物联网、开发分布式系统以及制作硬件原型的过程。',
   tagline: '先体验，再学习，再读源码',
   location: '福建泉州',
   wechatPublic: '极客第一行',
@@ -114,13 +115,13 @@ export const timeline = [
   },
   {
     year: '2020',
-    title: '技术总监',
-    description: '组建团队，主导智慧消防和智慧校园平台，深耕物联网架构和智慧城市。',
+    title: '物联网开发',
+    description: '积累设备接入、协议适配和数据采集方面的开发经验。',
   },
   {
     year: '2015',
-    title: '创业 & 直播电商',
-    description: '从零搭建直播电商平台，获阿里战略投资，探索高并发分布式系统。',
+    title: '分布式系统开发',
+    description: '开始学习和实践高并发系统的设计与开发。',
   },
   {
     year: '2012',

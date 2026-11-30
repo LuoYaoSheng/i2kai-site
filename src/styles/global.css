@@ -58,7 +58,7 @@ figcaption { color: var(--muted); font-size: .81rem; margin-block-start: .6rem; 
 .footer-inner { padding-block: 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem 2rem; font-size: .92rem; }
 .footer-inner p { color: var(--muted); margin-top: .3rem; font-size: .84rem; }
 .footer-inner a { text-decoration: none; }
-.footer-inner a:hover { text-decoration: underline; }
+.footer-inner a:hover, .footer-inner .filing-link { text-decoration: underline; }
 .text-links { display: flex; gap: .4rem 1rem; flex-wrap: wrap; align-items: baseline; }
 
 .home-intro { padding-block: 2.1rem 1.8rem; }
@@ -241,7 +241,7 @@ summary { width: fit-content; font-weight: 630; padding-block: .3rem; }
 .about-identity { display: flex; align-items: center; gap: clamp(.85rem, 3vw, 1.5rem); }
 .about-identity img { width: clamp(3.9rem, 15vw, 5.75rem); height: auto; border-radius: 50%; }
 .about-identity h1 + p { margin-top: .28rem; }
-.about-story, .about-experiences { margin-top: .8rem; }
+.about-story { margin-top: .8rem; }
 .about-principles { padding-left: 1.5rem; }
 .about-principles li + li { margin-top: .6rem; }
 .about-background p { margin-block: .5rem; }
@@ -250,7 +250,6 @@ summary { width: fit-content; font-weight: 630; padding-block: .3rem; }
 
 @media (max-width: 58rem) {
   .header-inner { gap: 1.6rem; }
-  .brand small { display: none; }
   .home-intro-details { align-items: start; }
   .home-links { max-width: 9.5rem; }
   .home-reading-desk { gap: 1.5rem; }
@@ -264,7 +263,6 @@ summary { width: fit-content; font-weight: 630; padding-block: .3rem; }
 @media (max-width: 46rem) {
   .header-inner { display: grid; grid-template-columns: 1fr auto; gap: 0; min-height: unset; }
   .brand { justify-self: start; grid-row: 1; grid-column: 1; align-self: center; }
-  .brand small { display: inline-block; }
   .header-utilities { grid-row: 1; grid-column: 2; }
   .desktop-utility { display: none !important; }
   .header-utilities a { min-height: 3.4rem; }

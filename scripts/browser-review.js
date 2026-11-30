@@ -66,6 +66,15 @@ async (page) => {
         };
       });
       layouts.push({ name, viewport: viewport.width, status: response.status(), ...layout });
+      if (name === 'home') {
+        const siteName = '落落在厦技术分享站';
+        const wordmark = page.locator('.brand small');
+        const filing = page.getByRole('link', { name: '闽ICP备2022003862号-5', exact: true });
+        add(`home displays the registered name and domain-specific filing at ${viewport.width}px`,
+          await page.title() === siteName && await wordmark.isVisible() && await wordmark.textContent() === siteName
+          && await filing.getAttribute('href') === 'https://beian.miit.gov.cn/'
+          && (await filing.locator('..').textContent()).includes('i2kai.top 备案号'));
+      }
       if (name === 'videos' && viewport.width <= 390) {
         add(`video listing has no horizontal overflow at ${viewport.width}px`, layout.overflow === 0);
       }
@@ -149,20 +158,27 @@ async (page) => {
   await videoSection.getByLabel('分类').selectOption('硬件电子');
   add('video categories combine with search', await videoSection.getByText('没有匹配的内容。').isVisible());
   await videoSection.getByRole('button', { name: '清除筛选' }).press('Enter');
-  add('filter reset restores both videos and keyboard focus', await videoSection.locator('[data-filter-row]:visible').count() === 2 && await search.evaluate(el => document.activeElement === el));
+  add('filter reset restores all video rows and keyboard focus',
+    await rows.locator('visible=true').count() === watchLinkCounts.length
+    && await search.evaluate(el => document.activeElement === el));
   await videoSection.getByLabel('分类').selectOption('硬件电子');
-  add('video category isolates hardware item', await videoSection.locator('[data-filter-row]:visible').count() === 1);
+  add('video category shows both hardware recordings',
+    await rows.locator('visible=true').count() === 2
+    && await videoSection.getByRole('heading', { name: /第一次做ESP32叫号机/ }).isVisible()
+    && await videoSection.getByRole('heading', { name: /LayoutBuilder/ }).isHidden());
   await videoSection.getByLabel('分类').selectOption('');
   const covers = await videoSection.locator('img').evaluateAll(async elements => Promise.all(elements.map(async img => {
     img.loading = 'eager';
     try { await img.decode(); } catch {}
     return { url: img.currentSrc || img.src, width: img.naturalWidth, height: img.naturalHeight };
   })));
-  add('original Bilibili and YouTube thumbnails load', covers.length === 2 && covers.every(cover => cover.width > 0 && cover.height > 0), covers);
+  add('original video thumbnails load', covers.length === watchLinkCounts.length && covers.every(cover => cover.width > 0 && cover.height > 0), covers);
 
   await page.goto(root + '/projects/');
   await page.getByLabel('项目类型').selectOption('Hardware');
-  add('project filtering shows alternate hardware category', await page.locator('#project-results [data-filter-row]:visible').count() === 3);
+  add('hardware filtering lists the three projects without duplicating QueueCaller',
+    await page.locator('#project-results [data-filter-row]:visible').count() === 3
+    && await page.locator('#project-results a[href="/showcase/queue-caller/"]').count() === 1);
   await page.getByRole('searchbox').fill('weather');
   add('project search combines with category', await page.locator('#project-results [data-filter-row]:visible').count() === 1 && await page.locator('#project-results a[href="/showcase/esp32-c3-weather-station/"]').isVisible());
 
@@ -182,7 +198,11 @@ async (page) => {
 
   await page.goto(root + '/showcase/queue-caller/');
   const fabrication = page.getByRole('heading', { name: '3D 设计与试配' });
-  add('hardware indicates 3D use and verification separately', await fabrication.isVisible() && await page.getByText('暂无已公开的模型文件。').isVisible() && await page.getByText('设计用途', { exact: true }).isVisible());
+  add('hardware links the published FreeCAD models and separates use from verification',
+    await fabrication.isVisible()
+    && await page.getByRole('link', { name: '查看V1/V2/V3原生FreeCAD模型' }).getAttribute('href') === 'https://github.com/LuoYaoSheng/queue-caller/tree/main/cad'
+    && await page.getByText('设计用途', { exact: true }).isVisible()
+    && await page.getByText('实物验证', { exact: true }).isVisible());
   await page.goto(root + '/showcase/open-iot-platform/');
   add('IoT Release and downloadable asset are distinct', await page.getByRole('link', { name: 'v0.3.0' }).isVisible() && await page.getByRole('link', { name: '查看发布文件' }).isVisible());
   add('legacy QR keeps pending verification label', await page.getByText('SmartLink 配网二维码（待核实）', { exact: true }).isVisible());
@@ -194,9 +214,26 @@ async (page) => {
   add('legacy note retains the original URL and no invalid player', await page.locator('iframe').count() === 0 && await page.getByText('视频链接待补。').isVisible() && await page.locator('.prose blockquote').first().isVisible());
 
   await page.goto(root + '/about/');
-  add('about restores original identity and biography', await page.getByRole('heading', { name: '关于老罗', exact: true }).isVisible()
+  add('about presents a personal technical biography', await page.getByRole('heading', { name: '关于老罗', exact: true }).isVisible()
     && await page.getByText('物联网架构专家 / 全栈开发者', { exact: true }).isVisible()
-    && await page.getByText(/^12年\+/).isVisible());
+    && await page.getByText(/^我有 12 年以上的全栈开发经历/).isVisible());
+  await page.getByText('技术背景与经历', { exact: true }).click();
+  add('public biography omits employer names and company roles',
+    !/有限公司|技术总监|总经理|战略投资/.test(await page.locator('.about-background').innerText()));
+
+  const archivedCases = ['modbus-monitor', 'smart-fire-platform', 'smart-campus', 'smart-parking',
+    'live-commerce', 'esp32-hardware', 'enterprise-devops'];
+  for (const path of ['/projects/', '/showcase/', '/search/']) {
+    await page.goto(root + path, { waitUntil: 'domcontentloaded' });
+    const caseLinks = await page.locator(archivedCases.map(slug => `a[href="/showcase/${slug}/"]`).join(', ')).count();
+    add(`withdrawn case studies are absent from ${path}`, caseLinks === 0);
+  }
+  for (const slug of archivedCases) {
+    const response = await page.goto(root + `/showcase/${slug}/`, { waitUntil: 'domcontentloaded' });
+    add(`legacy case URL has an archive notice for ${slug}`, response.status() === 200
+      && await page.getByRole('heading', { name: '项目已归档', exact: true }).isVisible()
+      && await page.locator('.project-narrative').count() === 0);
+  }
 
   for (const entry of entries) {
     const initialPlayerRequests = [];

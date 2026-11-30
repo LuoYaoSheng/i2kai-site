@@ -110,8 +110,9 @@ for name, digest in baseline['assets'].items():
         if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != digest:
             errors.append(f'missing or changed original asset {file.relative_to(ROOT)}')
 
-# These two historical bodies have narrowly scoped corrections for retired BLE entry points.
+# Historical-body exceptions cover retired BLE entry points and the ICP content correction.
 corrected_bodies = {
+    'blog/2026-03-18-hub-backend-architecture.md': 'ab97721364744c6cbfb7ee910bccee6c2fa475a8c194b4388bb3e651f62fae6f',
     'blog/2026-04-15-hello-world.md': '4e275de1616e32fabd71e4a77ea586f498aea315aa9d7d8ec2512b4f20160fca',
     'videos/2026-04-15-smart-ble-intro.md': '5742b5e777f70245ca533573a98b0ef7e892f8247f8339bd8a8e982d5f41b2b6',
 }

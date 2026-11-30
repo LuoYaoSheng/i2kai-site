@@ -20,8 +20,20 @@ const gallery = [...new Set(project.gallery ?? [])].filter((image) => image !== 
 const purchases = [details.participation.kit, details.participation.assembled].filter(canPurchase);
 const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stageLabels[project.stage]}`;
 ---
-<BaseLayout title={`${project.title} — 项目档案 · 爱二开网`} description={project.summary} image={project.image}>
-  <article class="case-detail">
+<BaseLayout
+  title={project.withdrawn ? '项目已归档' : `${project.title} — 项目档案`}
+  description={project.withdrawn ? '此历史项目已结束公开展示。' : project.summary}
+  image={project.withdrawn ? undefined : project.image}
+>
+  {project.withdrawn ? (
+    <article class="case-detail">
+      <a class="back-link" href="/projects/">← 全部项目</a>
+      <header class="page-intro">
+        <h1>项目已归档</h1>
+        <p>此历史项目已结束公开展示。项目目录提供个人开源工具和硬件实践记录。</p>
+      </header>
+    </article>
+  ) : <article class="case-detail">
     <a class="back-link" href="/projects/">← 全部项目</a>
     <header class="page-intro case-intro">
       <p class="entry-meta">{project.types.join(' / ')} · {project.year}</p>
@@ -88,7 +100,7 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
             <div><dt>许可</dt><dd>{project.license || (project.sources.length ? '以原仓库声明为准' : '暂无公开许可声明')}{project.slug === 'esp32-c3-weather-station' && '（原创代码与说明）'}</dd></div>
             <div><dt>发布</dt><dd>{project.releaseUrl ? <a href={project.releaseUrl}>{project.release}</a> : project.release || '暂无已确认的正式发布'}</dd></div>
             <div><dt>下载</dt><dd>{project.download ? <a href={project.download}>查看发布文件 ↗</a> : '暂无已确认的下载入口'}</dd></div>
-            <div><dt>购买</dt><dd>{purchases.length ? purchases.map((item) => <a href={item.productUrl}>查看购买渠道</a>) : '无购买入口'}</dd></div>
+            {purchases.length > 0 && <div><dt>购买</dt><dd>{purchases.map((item) => <a href={item.productUrl}>查看购买渠道</a>)}</dd></div>}
           </dl>
           {project.sources.length > 0 && <ul class="plain-links">
             {project.sources.map(({ label, href }) => <li><a href={href}>{label} ↗</a></li>)}
@@ -117,5 +129,5 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
     {relatedSeries.length > 0 && <section class="case-section">
       <h2>系列记录</h2><ul class="plain-links">{relatedSeries.map((item) => <li><a href={`/series/${item.id}/`}>{item.title}</a></li>)}</ul>
     </section>}
-  </article>
+  </article>}
 </BaseLayout>

@@ -2,13 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FilterList from '../components/FilterList.astro';
 import ProjectRow from '../components/ProjectRow.astro';
-import { getProject, projects, projectTypes, stageLabels } from '../data/projects';
+import { getProject, projectTypes, publicProjects, stageLabels } from '../data/projects';
 import { projectGroups, docSites } from '../data/site';
 
-const archive = projects.filter((project) => project.archiveOnly);
-const current = projects.filter((project) => !project.archiveOnly);
-const withSources = current.filter((project) => project.sources.length > 0);
+const archive = publicProjects.filter((project) => project.archiveOnly);
+const current = publicProjects.filter((project) => !project.archiveOnly);
 const prototypes = current.filter((project) => project.stage === 'Prototype');
+const withSources = current.filter((project) => project.sources.length > 0 && !prototypes.includes(project));
 const independent = current.filter((project) => !withSources.includes(project) && !prototypes.includes(project));
 const groups = [
   { name: '有源码入口', items: withSources },
@@ -24,7 +24,7 @@ const selected = [
   return project ? [{ ...feature, project }] : [];
 });
 ---
-<BaseLayout title="项目 — 爱二开网" description="软件、开源工具、硬件、DIY、物联网与 AI 项目的开发档案。">
+<BaseLayout title="项目" description="软件、开源工具、硬件、DIY、物联网与 AI 项目的开发档案。">
   <header class="page-intro directory-intro">
     <div><h1>项目</h1><p>从桌面工具到物联网原型，按项目查看开发进展、源码和公开资料。</p></div>
     <nav class="text-links" aria-label="项目页导航"><a href="#project-directory">浏览项目目录 ↓</a><a href="/series/">系列记录</a></nav>

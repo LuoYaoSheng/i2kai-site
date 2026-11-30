@@ -73,6 +73,7 @@ function projectRecord(project: Project) {
     ...states,
     details,
     archiveOnly: archiveOnly.has(project.slug),
+    withdrawn: project.type === '企业案例' || project.type === '交付案例',
     sources: (project.resources ?? []).flatMap((resource) =>
       resource.kind === 'source' && resource.href !== 'https://gitee.com/luoyaosheng/lys-apps-progress'
         ? [{ label: resource.label, href: resource.href }] : []),
@@ -81,7 +82,8 @@ function projectRecord(project: Project) {
 }
 
 export const projects = projectShowcaseCases.map(projectRecord);
-export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
+export const publicProjects = projects.filter((project) => !project.withdrawn);
+export const getProject = (slug: string) => publicProjects.find((project) => project.slug === slug);
 export const stageLabels: Record<Stage, string> = {
   Active: '活跃', Development: '开发中', Preview: '预览', Prototype: '原型', Archived: '已归档',
 };

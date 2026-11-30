@@ -18,7 +18,7 @@ const share = data.kind === 'share' ? data : undefined;
 const source = videoSource(video);
 const relatedArticles = share ? (await articles()).filter((post) => share.articleIds.includes(post.slug)) : [];
 ---
-<BaseLayout title={`${data.title} — 爱二开网`} description={data.description} image={share?.cover}>
+<BaseLayout title={data.title} description={data.description} image={share?.cover}>
   <article class:list={['reading', share && 'video-detail']}>
     <a class="back-link" href="/videos/">← 全部视频</a>
     <header class="page-intro reading-intro">

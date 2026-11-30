@@ -21,7 +21,7 @@ const relatedVideos = allVideos.filter(isShare).filter((video) => video.data.art
 const toc = headings.filter(({ depth }) => depth === 2 || depth === 3);
 const { date, updated, category, tags } = post.data;
 ---
-<BaseLayout title={`${post.data.title} — 爱二开网`} description={post.data.description} image={post.data.heroImage}>
+<BaseLayout title={post.data.title} description={post.data.description} image={post.data.heroImage}>
   <article class="reading article-page">
     <a class="back-link" href="/blog/">← 全部文章</a>
     <header class="page-intro reading-intro">

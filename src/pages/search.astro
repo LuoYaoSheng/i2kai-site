@@ -3,13 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FilterList from '../components/FilterList.astro';
 import UpdateList from '../components/UpdateList.astro';
 import { recentEntries } from '../data/content';
-import { projects } from '../data/projects';
+import { publicProjects } from '../data/projects';
 
 const updates = await recentEntries();
-const projectLinks = projects.filter((project) => !project.archiveOnly);
+const projectLinks = publicProjects.filter((project) => !project.archiveOnly);
 const types = ['技术文章', '实践记录', '实验记录', '项目更新', '视频分享', '视频笔记', '项目档案'];
 ---
-<BaseLayout title="搜索 — 爱二开网" description="搜索 i2kai 的文章、项目、开发记录和外部视频分享。">
+<BaseLayout title="搜索" description="搜索 i2kai 的文章、项目、开发记录和外部视频分享。">
   <header class="page-intro compact-intro">
     <h1>搜索</h1>
     <p>按标题、分类或关键词查找站内内容。</p>

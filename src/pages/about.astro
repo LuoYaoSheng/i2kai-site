@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { contacts, education, experiences, personalInfo, philosophy, siteMeta, skills, timeline } from '../data/site';
+import { contacts, education, personalInfo, philosophy, siteMeta, skills, timeline } from '../data/site';
 ---
-<BaseLayout title="关于老罗 — 爱二开网" description={personalInfo.bio}>
+<BaseLayout title="关于老罗" description={personalInfo.bio}>
   <article class="about-page">
     <header class="about-profile">
       <div class="about-identity">
@@ -15,7 +15,7 @@ import { contacts, education, experiences, personalInfo, philosophy, siteMeta, s
       </div>
       <div class="about-intro">
         <p>{personalInfo.bio}</p>
-        <p>我用 {personalInfo.alias} 这个名字写文章和维护开源项目，喜欢把想法做成桌面工具、开发板原型或能实际操作的小设备。爱二开网用来记录这些过程，也收藏值得回看的技术视频。</p>
+        <p>我用 {personalInfo.alias} 这个名字写文章和维护开源项目，喜欢把想法做成桌面工具、开发板原型或能实际操作的小设备。我也会把值得回看的技术视频整理成笔记。</p>
         <p class="about-motto">{siteMeta.title}</p>
       </div>
     </header>
@@ -40,8 +40,6 @@ import { contacts, education, experiences, personalInfo, philosophy, siteMeta, s
         <summary>技术背景与经历</summary>
         <p>{education.school} · {education.major} · {education.degree} · {education.period}</p>
         <ul class="plain-links">{timeline.map((item) => <li><strong>{item.year} · {item.title}</strong><p>{item.description}</p></li>)}</ul>
-        <h3 class="about-experiences">既往工作</h3>
-        <ul class="plain-links">{experiences.map((item) => <li>{item.role} <span class="entry-meta">· {item.period}</span></li>)}</ul>
         <p class="entry-meta">{[...skills.core.map((item) => item.name), ...skills.domains.map((item) => item.name), ...skills.extras].join(' · ')}</p>
       </details>
 
