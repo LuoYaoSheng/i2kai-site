@@ -103,8 +103,14 @@ previous_routes = set(baseline['routes']) | new_project_routes | {'/series/'} | 
 for route in sorted(previous_routes - set(pages)):
     errors.append(f'lost previous redesign route {route}')
 project_routes = {route for route in pages if route.startswith('/showcase/') and route != '/showcase/'}
-if project_routes != old_project_routes | new_project_routes:
-    errors.append(f'unexpected project paths: {sorted(project_routes ^ (old_project_routes | new_project_routes))}')
+aquarium = json.loads((ROOT / 'src/data/delivery/cyber-aquarium.json').read_text())
+aquarium_root = f'/showcase/{aquarium["slug"]}/'
+aquarium_routes = {aquarium_root} | {
+    f'{aquarium_root}hardware/{variant["id"]}/r1/' for variant in aquarium['variants']
+}
+expected_projects = old_project_routes | new_project_routes | aquarium_routes
+if project_routes != expected_projects:
+    errors.append(f'unexpected project paths: {sorted(project_routes ^ expected_projects)}')
 for name, digest in baseline['assets'].items():
     for file in (ROOT / name, DIST / name.removeprefix('public/')):
         if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != digest:

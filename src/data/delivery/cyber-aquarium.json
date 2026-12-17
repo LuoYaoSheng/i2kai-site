@@ -1,0 +1,190 @@
+{
+  "slug": "cyber-aquarium",
+  "name": "LYS Cyber Aquarium R1",
+  "variants": [
+    {
+      "id": "basic",
+      "title": "基础飞线版",
+      "chip": "esp32c3",
+      "flash_mib": 4,
+      "screen": "1.44 英寸 ST7735 · 128 × 128",
+      "state": "样机验证",
+      "summary": "小屏和分光棱镜组成独立桌面鱼缸。与体感、音效版共用 CA-01 顺序线束。",
+      "parts": [
+        "ESP32-C3 SuperMini ×1",
+        "ST7735 八针屏 ×1",
+        "分光棱镜 ×1",
+        "屏幕杜邦线 ×7",
+        "USB 数据线 ×1"
+      ],
+      "guide": [
+        "按 CA-01 顺序线束接屏。GND 共地；确认同款模组的电源范围后接 USB 同源 5V。SCL→GPIO5，SDA→GPIO6，RES→GPIO7，DC→GPIO10，CS→GPIO20，BLK 悬空。GPIO 使用 3.3V 逻辑。",
+        "断电接线，先看裸屏冷启动和刷新，再装棱镜核对画面方向。旧版线束的 GPIO 分配不同。",
+        "不装音频时保留 GPIO0 悬空；不装三轴模块时画面仍可独立运行。"
+      ],
+      "reuses": "mp3-audio"
+    },
+    {
+      "id": "motion",
+      "title": "三轴体感版",
+      "chip": "esp32c3",
+      "flash_mib": 4,
+      "screen": "1.44 英寸 ST7735 · 128 × 128",
+      "state": "有历史手势记录",
+      "summary": "增加三轴模块。既有台架记录了轻敲、涟漪和摇晃反应。",
+      "parts": [
+        "ESP32-C3 SuperMini ×1",
+        "ST7735 八针屏 ×1",
+        "分光棱镜 ×1",
+        "屏幕杜邦线 ×7",
+        "USB 数据线 ×1",
+        "三轴加速度计模块 ×1"
+      ],
+      "guide": [
+        "按 CA-01 顺序线束接屏。GND 共地；确认同款模组的电源范围后接 USB 同源 5V。SCL→GPIO5，SDA→GPIO6，RES→GPIO7，DC→GPIO10，CS→GPIO20，BLK 悬空。GPIO 使用 3.3V 逻辑。",
+        "断电接线，先看裸屏冷启动和刷新，再装棱镜核对画面方向。旧版线束的 GPIO 分配不同。",
+        "三轴模组接 3V3 和公共地，SCL→GPIO4，SDA→GPIO3。现有样本识别为 LIS3DSH；替换 LIS3DH 前核对具体模块和地址。",
+        "记录静置、轻敲和摇晃响应，并核对运行期间的 I²C 错误。",
+        "无音频外设时保留 GPIO0 悬空。"
+      ],
+      "reuses": "mp3-audio"
+    },
+    {
+      "id": "mp3-audio",
+      "title": "MP3 Mini 音效版",
+      "chip": "esp32c3",
+      "flash_mib": 4,
+      "screen": "1.44 英寸 ST7735 · 128 × 128",
+      "state": "历史应用试听通过",
+      "summary": "在体感线束上加主题键、DFPlayer Mini 和 TF 卡。完整安装仍需实物复核。",
+      "parts": [
+        "ESP32-C3 SuperMini ×1",
+        "ST7735 八针屏 ×1",
+        "分光棱镜 ×1",
+        "屏幕杜邦线 ×7",
+        "USB 数据线 ×1",
+        "三轴加速度计模块 ×1",
+        "DFPlayer Mini ×1",
+        "TF 卡 ×1",
+        "1 kΩ 电阻 ×1",
+        "常开键 ×1",
+        "两线喇叭 ×1"
+      ],
+      "guide": [
+        "按 CA-01 顺序线束接屏。GND 共地；确认同款模组的电源范围后接 USB 同源 5V。SCL→GPIO5，SDA→GPIO6，RES→GPIO7，DC→GPIO10，CS→GPIO20，BLK 悬空。GPIO 使用 3.3V 逻辑。",
+        "断电接线，先看裸屏冷启动和刷新，再装棱镜核对画面方向。旧版线束的 GPIO 分配不同。",
+        "三轴模组接 3V3 和公共地，SCL→GPIO4，SDA→GPIO3。现有样本识别为 LIS3DSH；替换 LIS3DH 前核对具体模块和地址。",
+        "记录静置、轻敲和摇晃响应，并核对运行期间的 I²C 错误。",
+        "GPIO1 至常开主题键，另一端接地。GPIO0 串 1 kΩ 后接模块 RX，模块接同源 5V 和公共地，喇叭跨 SPK1/SPK2。",
+        "断电装卡。把 v2 音源包的 MP3 文件夹完整放到卡根目录；0001 是水声，0002 是溅水，0003 是圣诞主题，0004 是烟花。",
+        "依次听水声、摇晃溅水和恢复，短按切换主题。既有实测对应旧台架应用摘要，新候选需独立复测。"
+      ],
+      "reuses": null
+    },
+    {
+      "id": "i2s-audio",
+      "title": "MAX98357A 数字音频版",
+      "chip": "esp32c3",
+      "flash_mib": 4,
+      "screen": "1.44 英寸 ST7735 · 128 × 128",
+      "state": "飞线调试中",
+      "summary": "R1B 飞线样机已有音画记录；运动期间的三轴通信异常待复验。",
+      "parts": [
+        "ESP32-C3 SuperMini ×1",
+        "ST7735 八针屏 ×1",
+        "分光棱镜 ×1",
+        "屏幕杜邦线 ×7",
+        "USB 数据线 ×1",
+        "MAX98357A 模块 ×1",
+        "喇叭 ×1",
+        "常开主题键 ×1",
+        "三轴加速度计模块 ×1"
+      ],
+      "guide": [
+        "R1B 的功放和启动绑带接线仍按样机审阅，待同版固件、部件和实物照片齐备后补齐接线教程。"
+      ],
+      "reuses": null
+    },
+    {
+      "id": "modular",
+      "title": "3D 打印模块组装版",
+      "chip": "esp32c3",
+      "flash_mib": 4,
+      "screen": "1.44 英寸 ST7735 · 128 × 128",
+      "state": "装配资料待核",
+      "summary": "外壳与固件按实际线束匹配。机械结构改变时，以接口和板级能力决定是否需要新配置。",
+      "parts": [
+        "选定的基础、体感或 MP3 音效硬件",
+        "同版本底座和支撑件"
+      ],
+      "guide": [
+        "先确认现有线束，再检查棱镜支撑、USB 插拔、线束弯折与合盖空间。模型与装配状态待确认。"
+      ],
+      "reuses": null
+    },
+    {
+      "id": "pcb",
+      "title": "专用 PCB 集成版",
+      "chip": "esp32c3",
+      "flash_mib": null,
+      "screen": "1.44 英寸 ST7735 · 128 × 128",
+      "state": "专用板待实物验证",
+      "summary": "R1A 和 R1B 的音频器件及接口不同。当前资料用于设计评审。",
+      "parts": [
+        "对应修订的 PCB 与 BOM 待验收"
+      ],
+      "guide": [
+        "分别核对实板标注、供电、冷启动、音效、体感与外壳装配。"
+      ],
+      "reuses": null
+    },
+    {
+      "id": "mini-t2c",
+      "title": "Mini 多屏实验版",
+      "chip": "esp32c3",
+      "flash_mib": 4,
+      "screen": "1.44 英寸 ST7735 · 128 × 128",
+      "state": "实验固件曾上板",
+      "summary": "T2c Mini 用主机注入测试投喂、水面和存档；跟随 CA-01 屏幕端口。",
+      "parts": [
+        "CA-01 Mini 台架 ×1"
+      ],
+      "guide": [
+        "实验板先检查屏幕方向与颜色。T2c 分区与 CA-01 不同，原分区内的存档不应直接迁移。"
+      ],
+      "reuses": null
+    },
+    {
+      "id": "pocket-lab",
+      "title": "Pocket Lab",
+      "chip": "esp32s3",
+      "flash_mib": 16,
+      "screen": "240 × 320",
+      "state": "实验固件曾上板",
+      "summary": "已有触摸、存档及重启记录，真实姿态轴向仍待确认。",
+      "parts": [
+        "与台架一致的 Pocket Lab ×1"
+      ],
+      "guide": [
+        "按板级接口核对屏幕、触摸与传感器。实物装机后核对姿态轴向和重启存档。"
+      ],
+      "reuses": null
+    },
+    {
+      "id": "box-lite",
+      "title": "ESP32-S3-BOX-Lite",
+      "chip": "esp32s3",
+      "flash_mib": 16,
+      "screen": "320 × 240",
+      "state": "实验固件曾上板",
+      "summary": "已有屏幕输出和主机注入记录；实体键电压窗口及背光极性待验证。",
+      "parts": [
+        "ESP32-S3-BOX-Lite ×1"
+      ],
+      "guide": [
+        "先确认实际板型与原系统备份恢复。T2c 调试流程曾整片擦除，暂无通用升级包。"
+      ],
+      "reuses": null
+    }
+  ]
+}

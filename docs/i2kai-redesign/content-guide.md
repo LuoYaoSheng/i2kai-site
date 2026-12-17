@@ -33,6 +33,10 @@
 
 硬件档案可通过 `fabricationNotes` 记录结构设计、用途和实物验证。模型获公开授权后，用 `model.url` 和 `model.label` 填入对应可下载文件。装配图、PCB、BOM、实拍和试配记录可在项目的资料与图库中按实际情况补充。下载入口和实物验证按各自证据更新。研发和客户资料通过公开权限核对后再录入。
 
+## 更新赛博鱼缸硬件资料
+
+硬件清单由鱼缸工程的交付 Manifest 生成。用该工程 `firmware/tools/prepare_delivery.py website` 的输出更新 `src/data/delivery/cyber-aquarium.json`。用同一命令的 `--check` 选项核对生成结果。该公开投影驱动作品页版本列表及各变体的 R1 固定教程。新增正式版本保留旧路径；经过批准的固件下载、安装方式和公开许可证要有对应版本的验证记录。
+
 ## 构建检查
 
 ```sh
