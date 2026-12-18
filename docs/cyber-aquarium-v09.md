@@ -1,6 +1,6 @@
 # 赛博鱼缸 V09 · 制作视频与复刻资料
 
-[官网视频](https://i2kai.com/showcase/cyber-aquarium/v09/) · [PET 裁切计算器](https://i2kai.com/showcase/cyber-aquarium/pet/) · [网页烧录图文](https://i2kai.com/showcase/cyber-aquarium/flash/) · [接线、BOM、成本与装配图](https://i2kai.com/showcase/cyber-aquarium/materials/)
+[官网复刻指南](https://i2kai.com/showcase/cyber-aquarium/v09/) · [PET 裁切计算器](https://i2kai.com/showcase/cyber-aquarium/pet/) · [网页烧录图文](https://i2kai.com/showcase/cyber-aquarium/flash/) · [接线、BOM、成本与装配图](https://i2kai.com/showcase/cyber-aquarium/materials/)
 
 - **aquarium-v09.mp4** · 剪映成片，1080 × 1920，2 分 13 秒。00:39 演示七片 PET 分光盒，01:31 演示 CAD 装配，01:57 演示如何解压 BIN 包及在浏览器中连接烧录。
 - **pet-seven-panel-25.4mm-a4.pdf** · 25.4 mm 名义外尺寸、0.5 mm PET 的七片纸样。以 100% 实际大小打印，先实量 50 mm 校准线。其他尺寸用官网计算器出纸样。

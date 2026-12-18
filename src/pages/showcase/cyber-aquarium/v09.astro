@@ -3,68 +3,56 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { aquariumV09 } from '../../../data/project-delivery';
 
 const project = '/showcase/cyber-aquarium/';
-const poster = '/projects/cyber-aquarium/v09/floating-fish.webp';
-const chapters = [
-  { time: '00:18', title: '玻璃棱镜成像' },
-  { time: '00:39', title: '七片 PET 裁切与组装' },
-  { time: '01:04', title: '插卡音效实录' },
-  { time: '01:31', title: '外壳 CAD 装配演示' },
-  { time: '01:57', title: 'BIN 包与网页烧录演示' },
-];
+const diagrams = '/projects/cyber-aquarium/v08/';
 ---
-<BaseLayout title="赛博鱼缸 V09 · 制作视频与复刻资料" description="从悬浮鱼影和七片 PET 裁切，到两种音效和网页烧录。观看 2 分 13 秒制作视频，下载纸样和分阶段资料。">
-  <article class="case-detail aquarium-video">
+<BaseLayout title="赛博鱼缸复刻指南 · V09" description="按硬件版本准备元器件、接线、裁切 PET、装配和烧录。提供 A4 纸样、用料表、成本和装配图。">
+  <article class="case-detail">
     <a class="back-link" href={project}>← 赛博鱼缸</a>
     <header class="page-intro">
-      <h1>赛博鱼缸 V09</h1>
-      <p>一块小屏幕，怎么让鱼浮起来？2 分 13 秒看成像、裁切、音效和装配。</p>
+      <h1>赛博鱼缸复刻指南</h1>
+      <p>V09 · 适用于 ESP32-C3 SuperMini 和 1.44 英寸 ST7735 飞线样机。</p>
+      <nav class="text-links" aria-label="指南目录">
+        <a href="#hardware">硬件准备</a>
+        <a href="#wiring">接线</a>
+        <a href="#pet">PET 裁切</a>
+        <a href="#assembly">装配</a>
+        <a href="#firmware">固件与烧录</a>
+      </nav>
     </header>
 
-    <section class="case-section" aria-labelledby="watch-heading">
-      <h2 id="watch-heading">制作视频</h2>
-      <div class="watch-layout">
-        <video controls playsinline preload="none" width="360" height="640" poster={poster} aria-label="赛博鱼缸 V09 制作视频">
-          <source src={aquariumV09.video} type="video/mp4" />
-        </video>
-        <div>
-          <ul class="plain-links chapters">
-            {chapters.map(({ time, title }) => <li><time>{time}</time> {title}</li>)}
-          </ul>
-          <p class="text-links"><a href={aquariumV09.video}>下载 MP4</a><a href={aquariumV09.release}>GitHub Release</a></p>
-        </div>
-      </div>
+    <section class="case-section" id="hardware">
+      <h2>1. 硬件准备</h2>
+      <p>基础版需要 ESP32-C3 SuperMini、128 × 128 ST7735 屏、七根杜邦线、USB 数据线，以及玻璃分光棱镜或透明 PET。三轴体感、插卡音效和外壳按需要选配。</p>
+      <p><a href={project + 'materials/'}>查看各阶段元器件表和单台成本</a></p>
     </section>
 
-    <section class="case-section" aria-labelledby="build-heading">
-      <h2 id="build-heading">复刻资料</h2>
-      <ul class="plain-links">
-        <li><a href={project + 'pet/'}>PET 裁切计算器与七片组装</a> · 按有效显示区域或成品外尺寸计算，并打印纸样。</li>
-        <li><a href={aquariumV09.paper}>25.4 mm 七片盒 A4 纸样</a> · 按实际大小打印后，先量 50 mm 校准线。</li>
-        <li><a href={project + 'materials/'}>分阶段接线、元器件、成本与装配图</a> · 从基础飞线开始，按需要添加体感、音效和外壳。</li>
-        <li><a href={project + 'flash/'}>固件与网页烧录图文</a> · 核对板型、BIN 地址、串口连接与重启检查。</li>
-        <li><a href={aquariumV09.checksums}>下载文件 SHA-256</a></li>
-      </ul>
-      <p>片中先展示三片 PET 实拍，再演示七片盒的裁切与组装。七片盒待试剪，当前外壳组装为 CAD 演示，R1B 尚未下单。视频里的 BIN 下载和连接按钮来自本机候选演示，公开固件包待开放。</p>
+    <section class="case-section" id="wiring">
+      <h2>2. 接线</h2>
+      <p>断电后按对应版本的线束图接线。基础版先只接屏，通电后检查屏幕方向和画面，再加传感器或音效模块。</p>
+      <p><a href={project + 'hardware/basic/r1/'}>基础版接线与验收</a> · <a href={diagrams + 'wiring.csv'}>下载接线表 CSV</a></p>
+    </section>
+
+    <section class="case-section" id="pet">
+      <h2>3. 裁切 PET</h2>
+      <ol>
+        <li>量取屏幕有效显示区域的宽度和前后深度，填入 <a href={project + 'pet/'}>PET 裁切计算器</a>。已有目标外尺寸时，可切换为按成品外尺寸计算。</li>
+        <li>用 0.5 mm PET 裁切顶底板、左右板、前后板和一块 45° 分光片。按实际大小打印，先量 50 mm 校准线。</li>
+        <li>先固定左右板和分光片，再贴前后板，最后装顶底板。底板可先用胶带活动固定，便于检查重影。</li>
+      </ol>
+      <p><a href={aquariumV09.paper}>下载 25.4 mm 七片盒 A4 纸样</a> · <a href={diagrams + 'pet-cutting-template-a4.pdf'}>下载三片试剪 A4 纸样</a></p>
+      <p>七片盒的尺寸按几何计算，亮度和重影待试剪复测。</p>
+    </section>
+
+    <section class="case-section" id="assembly">
+      <h2>4. 装配</h2>
+      <p>先在台架上让屏幕朝上，把分光件对准亮区，从正面看鱼影。使用外壳时，按同一版的爆炸图挑选上下壳，确认主控位置和 USB 插拔空间。</p>
+      <p><a href={diagrams + 'build-atlas.pdf'}>下载分阶段图册 PDF</a>，内含无音频壳和插卡音频壳的爆炸图及组装图。两套外壳待实物试装，R1B 主板尚未下单。</p>
+    </section>
+
+    <section class="case-section" id="firmware">
+      <h2>5. 固件与烧录</h2>
+      <p>已有匹配固件时，先核对板型、Flash 容量和 BIN 地址，再连接串口写入并重启。基础版先检查屏幕是否出现鱼群，选装体感和音效后再逐项验证。</p>
+      <p><a href={project + 'flash/'}>查看网页烧录步骤与常见问题</a>。公开固件包待实机复测与许可确认。</p>
     </section>
   </article>
 </BaseLayout>
-
-<style>
-  .watch-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-    gap: 1rem 1.5rem;
-  }
-  video {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 70vh;
-    aspect-ratio: 9 / 16;
-    background: #0a232c;
-  }
-  .chapters time { margin-inline-end: .35rem; font-variant-numeric: tabular-nums; }
-  @media (max-width: 600px) {
-    .watch-layout { grid-template-columns: minmax(0, 1fr); }
-  }
-</style>

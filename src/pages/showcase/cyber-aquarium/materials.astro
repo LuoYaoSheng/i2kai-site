@@ -19,7 +19,7 @@ const downloads = [
     <header class="page-intro">
       <h1>接线、装配与成本</h1>
       <p>用基础飞线版先看鱼游。体感、音效和外壳按需要添加。</p>
-      <p><a href={aquariumV09.page}>观看 V09 制作视频 →</a></p>
+      <p><a href={aquariumV09.page}>复刻指南 →</a></p>
     </header>
     <section class="case-section">
       <h2>选件与单台成本</h2>
@@ -43,10 +43,8 @@ const downloads = [
     <section class="case-section">
       <h2>自剪透明片</h2>
       <p class="text-links"><a href="/showcase/cyber-aquarium/pet/">七片分光盒裁切计算器和 1:1 纸样 →</a></p>
-      <p>用 0.5 mm 片材剪出两块 25.4 × 25.4 mm 的侧板和一块 24.2 × 35.0 mm 的反射片。按试制尺寸留间隙，反射片上端朝观察者。</p>
-      <video controls playsinline preload="none" width="360" height="640" poster={files + 'pet-lesson-poster.webp'}>
-        <source src={files + 'pet-cutting-assembly.mp4'} type="video/mp4" />
-      </video>
+      <p>三片试剪用 0.5 mm 片材剪出两块 25.4 × 25.4 mm 的侧板和一块 24.2 × 35.0 mm 的反射片。让反射片靠在两块侧板的对角线上，上沿朝观察者，再用透明胶带固定。</p>
+      <p><a href={files + 'pet-cutting-template-a4.pdf'}>下载三片式 A4 纸样</a></p>
     </section>
     <section class="case-section">
       <h2>下载制作资料</h2>
@@ -128,6 +126,5 @@ draw();
   table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   td {padding:.35rem;border-bottom:1px solid #ccd7dd;text-align:right}
   td:first-child {text-align:left}
-  video {max-width:100%;max-height:65vh;aspect-ratio:9/16;object-fit:contain;background:#091b29}
   @media(max-width:650px) {.calculator {grid-template-columns:1fr}}
 </style>
