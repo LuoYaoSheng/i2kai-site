@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { splitter } from '../../../lib/pet-splitter.mjs';
+const example = splitter('screen', 26.86, 26.86, 0.5, 0.5, 0.1, 0.45)!;
+const files = '/projects/cyber-aquarium/v08/';
+---
+<BaseLayout title="PET 分光盒裁切计算器 · 赛博鱼缸" description="输入屏幕有效宽度和深度，算出七片透明 PET 的裁切尺寸，下载 1:1 A4 纸样。">
+  <article class="case-detail pet-guide">
+    <a class="back-link" href="/showcase/cyber-aquarium/">← 赛博鱼缸</a>
+    <header class="page-intro">
+      <h1>PET 分光盒裁切计算器</h1>
+      <p>用六块透明板围成盒子，再放入一块 45° 分光片。尺寸按 0.5 mm 片材试算，七片盒的亮度和重影仍待实物对比。</p>
+    </header>
+
+    <section class="case-section">
+      <h2>输入尺寸</h2>
+      <div class="pet-grid">
+        <form id="pet-form">
+          <fieldset>
+            <legend>尺寸来源</legend>
+            <label><input type="radio" name="mode" value="screen" checked /> 按屏幕可见区域</label>
+            <label><input type="radio" name="mode" value="outside" /> 按成品外尺寸</label>
+          </fieldset>
+          <div class="measurements">
+            <label>横向宽度（mm）<input name="width" type="number" min="0.01" step="0.01" value="26.86" required /></label>
+            <label>前后深度（mm）<input name="depth" type="number" min="0.01" step="0.01" value="26.86" required /></label>
+          </div>
+          <details>
+            <summary>板厚与裁切余量</summary>
+            <div class="measurements">
+              <label>PET 厚度（mm）<input name="thickness" type="number" min="0.01" step="0.01" value="0.5" required /></label>
+              <label>屏幕每侧外扩（mm）<input name="margin" type="number" min="0" step="0.01" value="0.5" required /></label>
+              <label>斜片左右每侧余量（mm）<input name="sideGap" type="number" min="0" step="0.01" value="0.1" required /></label>
+              <label>沿斜边每端修短（mm）<input name="endGap" type="number" min="0" step="0.01" value="0.45" required /></label>
+            </div>
+          </details>
+          <button type="button" id="glass">套用 25.4 mm 棱镜</button>
+        </form>
+
+        <div id="cut-result">
+          <p>成品外尺寸 · 宽 × 深 × 高</p>
+          <output id="box-size" aria-live="polite">{example.w} × {example.d} × {example.h} mm</output>
+          <table>
+            <thead><tr><th scope="col">裁切部件</th><th scope="col">尺寸（mm）</th><th scope="col">数量</th></tr></thead>
+            <tbody id="cut-list">
+              {example.cuts.map(({ label, a, b, count }) => <tr><th scope="row">{label}</th><td>{a} × {b}</td><td>{count}</td></tr>)}
+            </tbody>
+          </table>
+          <p id="cut-note">共 7 片。家用剪裁时可按 0.1 mm 划线。</p>
+          <div class="actions">
+            <button type="button" id="copy-cuts">复制裁切清单</button>
+            <button type="button" id="print-cuts">打印 1:1 A4 纸样</button>
+          </div>
+          <p id="print-note" aria-live="polite">选择 100% 或「实际大小」打印，用尺核对纸上的 50 mm 校准线。</p>
+          <noscript><p>开启 JavaScript 后可更改尺寸、复制清单和打印。</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>斜片尺寸怎么算</h2>
+      <p>设成品宽 W、前后深 D，板厚 t。令外高等于 D，内腔深度和高度都是 D − 2t。下图从侧面看，斜片上端朝观察侧。</p>
+      <svg viewBox="0 0 460 250" class="pet-diagram" role="img" aria-labelledby="side-title">
+        <title id="side-title">分光盒侧面。观察者在左，斜片从左上到右下，内腔深度和高度相等。</title>
+        <rect x="133" y="25" width="162" height="162" rx="2" fill="#dcefeb" stroke="#759e99" stroke-width="2"/>
+        <rect x="141" y="33" width="146" height="146" fill="#f7fafa" stroke="#759e99" stroke-dasharray="4 3"/>
+        <path d="M146 38 L282 174" stroke="#147c6c" stroke-width="4"/>
+        <path d="M185 33 A44 44 0 0 1 172 64" fill="none" stroke="#429185"/>
+        <g fill="#163e44" font-size="15">
+          <text x="205" y="58">45°</text><text x="26" y="80">观察侧 →</text>
+          <text x="164" y="216">内深 D − 2t</text><text x="310" y="110">内高 D − 2t</text>
+        </g>
+        <path d="M141 194v6h146v-6 M300 33h5v146h-5" fill="none" stroke="#527b80"/>
+      </svg>
+      <ul>
+        <li>斜片宽度 = W − 2t − 2 × 左右每侧余量。</li>
+        <li>斜片长边 = √[(D − 2t)² + (D − 2t)²] − 2 × 沿斜边每端修短。</li>
+        <li>25.4 mm 等外尺寸示例中，两组方板分别为 25.4 × 25.4 和 24.4 × 24.4 mm，左右板为 25.4 × 24.4 mm。斜片为 24.20 × 33.61 mm，手剪可划到 24.2 × 33.6 mm。</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>七片盒怎么装</h2>
+      <p>按图依次合拢。先用透明胶带固定边缘，把底板临时做成可拆卸，比较有底板和无底板的透光与重影。</p>
+      <div class="actions" aria-label="预览组装步骤">
+        <button type="button" data-part="1" aria-pressed="true">1 · 左右板和斜片</button>
+        <button type="button" data-part="2" aria-pressed="false">2 · 前后板</button>
+        <button type="button" data-part="3" aria-pressed="false">3 · 顶底板</button>
+      </div>
+      <svg viewBox="0 0 470 310" class="pet-diagram assembly" role="img" aria-labelledby="assembly-title">
+        <title id="assembly-title">侧板、斜片、前后板、顶底板依次归位的装配示意。图形为示意比例。</title>
+        <g data-panel="3" class="pending floor"><polygon points="77,215 228,280 394,192 239,128"/></g>
+        <g data-panel="2" class="pending back"><polygon points="239,128 394,192 394,77 239,13"/></g>
+        <g data-panel="1"><polygon points="77,215 239,128 239,13 77,100"/></g>
+        <g data-panel="1" class="reflector"><polygon points="77,100 228,165 394,192 239,128"/></g>
+        <g data-panel="1"><polygon points="228,280 394,192 394,77 228,165"/></g>
+        <g data-panel="2" class="pending front"><polygon points="77,215 228,280 228,165 77,100"/></g>
+        <g data-panel="3" class="pending roof"><polygon points="77,100 228,165 394,77 239,13"/></g>
+      </svg>
+      <p id="assembly-caption" aria-live="polite">把两块侧板平行立放，沿两侧内腔的对角线夹住斜片，上沿朝观察者。</p>
+    </section>
+
+    <section class="case-section">
+      <h2>V08 三片试剪</h2>
+      <p>视频中的开放式结构用两块侧板和一块 24.2 × 35.0 mm 的反射片。</p>
+      <p><a href={files + 'pet-cutting-assembly.mp4'}>看三片试剪和组装</a> · <a href={files + 'pet-cutting-template-a4.pdf'}>下载三片式 A4 纸样</a></p>
+    </section>
+  </article>
+  <script>
+    import { splitter, a4Layout } from '../../../lib/pet-splitter.mjs';
+    const form = document.querySelector<HTMLFormElement>('#pet-form')!;
+    const size = document.querySelector<HTMLOutputElement>('#box-size')!;
+    const body = document.querySelector<HTMLTableSectionElement>('#cut-list')!;
+    const note = document.querySelector('#cut-note')!;
+    const copy = document.querySelector<HTMLButtonElement>('#copy-cuts')!;
+    const print = document.querySelector<HTMLButtonElement>('#print-cuts')!;
+    const printNote = document.querySelector('#print-note')!;
+    const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const getResult = () => {
+      if (!form.checkValidity()) return null;
+      return splitter(input('mode').value, input('width').valueAsNumber, input('depth').valueAsNumber,
+        input('thickness').valueAsNumber, input('margin').valueAsNumber, input('sideGap').valueAsNumber,
+        input('endGap').valueAsNumber);
+    };
+    function update() {
+      input('margin').disabled = input('mode').value === 'outside';
+      const result = getResult();
+      body.replaceChildren();
+      size.value = result ? `${result.w} × ${result.d} × ${result.h} mm` : '请调整尺寸';
+      for (const cut of result?.cuts ?? []) {
+        const row = body.insertRow();
+        const label = document.createElement('th');
+        label.scope = 'row';
+        label.textContent = cut.label;
+        row.append(label);
+        row.insertCell().textContent = `${cut.a} × ${cut.b}`;
+        row.insertCell().textContent = String(cut.count);
+      }
+      note.textContent = result ? '共 7 片。家用剪裁时可按 0.1 mm 划线。' : '请填写正数，并确保扣除板厚和装配余量后还有实体尺寸。';
+      const pages = result && a4Layout(result.cuts);
+      print.disabled = !pages;
+      copy.disabled = !result;
+      printNote.textContent = pages ? '选择 100% 或「实际大小」打印，用尺核对纸上的 50 mm 校准线。'
+        : result ? '有板片超出 A4 可打印区域。可以复制尺寸，用尺在片材上划线。' : '';
+    }
+    form.addEventListener('input', update);
+    form.addEventListener('submit', event => event.preventDefault());
+    document.querySelector('#glass')!.addEventListener('click', () => {
+      form.reset();
+      input('mode').value = 'outside';
+      input('width').value = input('depth').value = '25.4';
+      update();
+    });
+    copy.addEventListener('click', async () => {
+      const result = getResult();
+      if (!result) return;
+      const lines = result.cuts.map(({ label, a, b, count }) => `${label}：${a} × ${b} mm，${count} 片`);
+      try {
+        await navigator.clipboard.writeText([`PET 分光盒（${size.value}）`, ...lines].join('\n'));
+        printNote.textContent = '已复制七片裁切清单。';
+      } catch {
+        printNote.textContent = '浏览器未允许写入剪贴板，可手动选择表格复制。';
+      }
+    });
+    print.addEventListener('click', () => {
+      const result = getResult();
+      const pages = result && a4Layout(result.cuts);
+      if (!pages) return;
+      const page = window.open('', '_blank');
+      if (!page) { printNote.textContent = '请允许打开打印窗口，再次点击打印。'; return; }
+      page.opener = null;
+      page.document.write(`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>PET 分光盒 1:1 纸样</title>
+        <style>@page{size:A4;margin:0} body{margin:0} svg{display:block} svg+svg{break-before:page}</style><body>
+        ${pages.map((pieces, i) => `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+          <text x="10" y="12" font-size="4">PET 分光盒 · ${size.value} · ${i+1}/${pages.length}</text>
+          <path d="M10 19v3h50v-3" fill="none" stroke="black" stroke-width=".2"/><text x="63" y="22" font-size="3">校准线 50 mm</text>
+          ${pieces.map(({ x, y, width, height, label }) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="none" stroke="black" stroke-width=".2"/>
+            ${width >= 22 && height >= 8 ? `<text x="${x+1}" y="${y+4}" font-size="2.6">${label}</text><text x="${x+1}" y="${y+7}" font-size="2.4">${width} × ${height}</text>` : ''}`).join('')}
+        </svg>`).join('')}</body></html>`);
+      page.document.close();
+      page.focus();
+      page.print();
+    });
+    const stageText = [
+      '把两块侧板平行立放，沿两侧内腔的对角线夹住斜片，上沿朝观察者。',
+      '装上前板和后板，贴住外缘，避免盒体左右扭动。',
+      '合上顶板和底板。先把底板做成可拆卸，方便与无底板对比。',
+    ];
+    const steps = document.querySelectorAll<HTMLButtonElement>('[data-part]');
+    steps.forEach(button => button.addEventListener('click', () => {
+      const stage = Number(button.dataset.part);
+      for (const step of steps) step.setAttribute('aria-pressed', String(step === button));
+      document.querySelectorAll<SVGGElement>('[data-panel]').forEach(panel =>
+        panel.classList.toggle('pending', Number(panel.dataset.panel) > stage));
+      document.querySelector('#assembly-caption')!.textContent = stageText[stage - 1];
+    }));
+    update();
+  </script>
+</BaseLayout>
+<style>
+  .pet-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.65rem}
+  .pet-grid fieldset{padding:.7rem;display:flex;gap:.65rem;flex-wrap:wrap;margin:0 0 .85rem;border:1px solid #b7ccca;border-radius:.45rem}
+  .measurements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+  .measurements input{display:block;box-sizing:border-box;width:100%;background:#fff;color:#173b41;border:1px solid #84a5a3;padding:.5rem;border-radius:.35rem;font:inherit}
+  details{margin:.8rem 0} details summary{cursor:pointer;margin-bottom:.45rem}
+  button{font:inherit;color:#104d46;background:#edf5f2;border:1px solid #8ab0a9;border-radius:.35rem;padding:.45rem .7rem;cursor:pointer}
+  button[aria-pressed=true],#print-cuts:not(:disabled){background:#13665a;color:white;border-color:#13665a}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  output{display:block;font-size:clamp(1.35rem,3vw,2rem);font-weight:700;color:#13665a;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;margin:.9rem 0} th,td{padding:.45rem .25rem;text-align:left;border-bottom:1px solid #c8dbd7}
+  .actions{display:flex;flex-wrap:wrap;gap:.45rem}
+  .pet-diagram{display:block;max-width:100%;width:480px;height:auto;background:#f3f8f6;border:1px solid #cee1dc;border-radius:.7rem;margin:1rem 0}
+  .assembly g{fill:#8bc8c6;fill-opacity:.23;stroke:#477b80;stroke-width:2;transition:transform .45s,opacity .3s}
+  .assembly .reflector{fill:#28b394;fill-opacity:.5;stroke:#087366;stroke-width:3}
+  .assembly .pending{opacity:.12;stroke-dasharray:5 4}
+  .assembly .roof.pending{transform:translateY(-10px)}
+  .assembly .floor.pending{transform:translateY(10px)}
+  .assembly .front.pending{transform:translate(-18px,9px)}
+  .assembly .back.pending{transform:translate(18px,-9px)}
+  @media(max-width:700px){.pet-grid{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.assembly g{transition:none}}
+</style>
