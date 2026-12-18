@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../../../layouts/BaseLayout.astro';
-import { hardwareGuidePath, projectDeliveries } from '../../../../../data/project-delivery';
+import { aquariumCa01, hardwareGuidePath, projectDeliveries } from '../../../../../data/project-delivery';
 import '../../../../../styles/aquarium-docs.css';
 
 export function getStaticPaths() {
@@ -13,6 +13,7 @@ export function getStaticPaths() {
 }
 
 const { project, variant } = Astro.props;
+const ca01Supported = project.slug === 'cyber-aquarium' && aquariumCa01.variants.includes(variant.id);
 const shared = project.variants.find((item) => item.id === variant.reuses);
 const aquariumFigures: Record<string, Array<[string, string]>> = {
   basic: [['v09/ca01-lcd-harness.svg', '基础飞线七根线']],
@@ -56,9 +57,11 @@ const figures = project.slug === 'cyber-aquarium' ? aquariumFigures[variant.id] 
         <section class="case-section" id="firmware">
           <h2>固件与烧录</h2>
           {shared && <p>沿用 <a href={hardwareGuidePath(project.slug, shared.id)}>{shared.title}</a> 的 CA-01 固件配置。</p>}
-          <p>当前发布状态为准备中。候选镜像的安装、升级和恢复流程需在对应板样上验证，下载和网页烧录待开放。</p>
-          {project.slug === 'cyber-aquarium' && <p><a href="/showcase/cyber-aquarium/flash/">查看固件下载与网页烧录教程 →</a></p>}
-          <p>已有设备升级前，按对应文档核对现有分区并确认配置与存档的备份方式。</p>
+          {ca01Supported ? <>
+            <p class="text-links"><a href={aquariumCa01.zip}>下载 CA-01 {aquariumCa01.version} 固件 ZIP</a><a href={aquariumCa01.guide}>网页烧录图文与启动验收 →</a></p>
+            <p>已有设备升级前，按教程确认分区并备份。</p>
+          </> : <p>{variant.id === 'modular' ? '按装入外壳的板型选择固件。' : '本板型的固件包待开放。'}</p>}
+          {variant.id === 'modular' && <p><a href={aquariumCa01.guide}>核对 CA-01 顺序线束及适用硬件</a></p>}
         </section>
         <section class="case-section">
           <h2>蓝析 BLE</h2>
@@ -73,7 +76,7 @@ const figures = project.slug === 'cyber-aquarium' ? aquariumFigures[variant.id] 
             <div><dt>芯片</dt><dd>{variant.chip.toUpperCase().replace('ESP32', 'ESP32-')}</dd></div>
             <div><dt>Flash</dt><dd>{variant.flash_mib ? `${variant.flash_mib} MiB 构建配置` : '待实板确认'}</dd></div>
             <div><dt>屏幕</dt><dd>{variant.screen}</dd></div>
-            <div><dt>发布</dt><dd>准备中</dd></div>
+            <div><dt>固件</dt><dd>{ca01Supported ? <a href={aquariumCa01.guide}>CA-01 {aquariumCa01.version}</a> : variant.id === 'modular' ? '按内部板型选择' : '待开放'}</dd></div>
           </dl>
         </section>
         <section>

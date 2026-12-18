@@ -1,72 +1,77 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { aquariumCa01 as firmware } from '../../../data/project-delivery';
 import '../../../styles/aquarium-docs.css';
 
 const project = '/showcase/cyber-aquarium/';
 const figures = '/projects/cyber-aquarium/v09/';
 const tool = 'https://espressif.github.io/esptool-js/';
 const serialDocs = 'https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/get-started/establish-serial-connection.html';
-const review = process.env.I2KAI_AQUARIUM_FLASH_REVIEW === '1';
-const assets = '/aquarium-flash-review/';
+const backupDocs = 'https://docs.espressif.com/projects/esptool/en/release-v4/esp32c3/esptool/basic-commands.html#read-flash-contents-read-flash';
 const files = [
   ['bootloader.bin', '0x0000', '引导程序'],
   ['partition-table.bin', '0x8000', '分区表'],
-  ['app.bin', '0x10000', '应用镜像'],
+  ['app.bin', '0x10000', '鱼缸应用'],
 ];
 ---
-<BaseLayout title="固件下载与网页烧录 · 赛博鱼缸" description="对照实物接线、ZIP 清单、烧录地址和 Espressif 网页工具界面，连接 CA-01 开发板、烧录并验证。">
+<BaseLayout title="固件下载与网页烧录 · 赛博鱼缸" description="下载 CA-01 固件 ZIP，按接线图识别板型，在 Espressif 网页工具填入三个 BIN 并写入，最后断电重启确认鱼群显示。">
   <article class="case-detail aquarium-doc flash-guide">
     <a class="back-link" href={project + 'v09/'}>← 赛博鱼缸复刻指南</a>
     <header class="page-intro">
       <h1>固件下载与网页烧录</h1>
-      <p>示例硬件为 CA-01 顺序线束、ESP32-C3 SuperMini（4 MiB）、1.44 英寸 ST7735 和可选 DFPlayer Mini。</p>
+      <p>准备一台电脑、桌面 Chrome 或 Edge，以及一根能传数据的 USB 线。用 Espressif 网页工具即可写入。</p>
       <nav class="text-links" aria-label="烧录目录">
-        <a href="#download">取得固件</a>
-        <a href="#connect">连接</a>
-        <a href="#web-flash">写入</a>
-        <a href="#validate">验收</a>
+        <a href="#download">选板和下载</a>
+        <a href="#connect">连接开发板</a>
+        <a href="#web-flash">写入固件</a>
+        <a href="#validate">确认成功</a>
         <a href="#troubleshooting">排查</a>
       </nav>
     </header>
 
     <section class="case-section" id="download">
-      <h2>1. 取得匹配的 ZIP</h2>
-      {review ? <aside class="case-notice">
-        <strong>本地候选 · c79cf3ceb704</strong>
-        <p>已校验镜像和分区，待核验实际烧录、冷启动及数据保留。</p>
-        <p class="text-links">
-          <a href={assets + 'mp3-audio-c79cf3ceb704-REVIEW.zip'} download>下载 CA-01 固件 ZIP</a>
-          <a href={assets + 'SHA256SUMS.txt'}>查看 ZIP 的 SHA-256</a>
-        </p>
-      </aside> : <aside class="case-notice">
-        <strong>CA-01 的公开 BIN 包待开放</strong>
-        <p>已有对应 ZIP 可以按下文继续。拿到包前先核对板型和线束。<a href={project + 'hardware/mp3-audio/r1/'}>查看插卡音效版接线</a>。</p>
-      </aside>}
-      <ol class="doc-steps">
-        <li>下载后比对发布页的 SHA-256，再把整个 ZIP 解压到同一目录。macOS 可用 <code>shasum -a 256 文件名.zip</code>，Windows PowerShell 可用 <code>Get-FileHash 文件名.zip -Algorithm SHA256</code>。</li>
-        <li>打开 <code>flash-manifest.json</code>，核对芯片、Flash 容量与 <code>images</code> 中的文件及偏移。完整安装应有下表三个镜像。</li>
-        <li>已有设备需要保留存档时，先导出备份并使用该版本的升级流程。完整安装会覆盖表中的地址范围。</li>
-      </ol>
+      <h2>1. 核对板型并下载 ZIP</h2>
+      <div class="doc-grid">
+        <div>
+          <h3>CA-01 顺序线束 · 固件 {firmware.version}</h3>
+          <p>ESP32-C3 SuperMini（4 MiB Flash）配 1.44 英寸 ST7735（128 × 128，8 针）。按图核对屏幕的五根信号线，仅用屏幕也能运行。</p>
+          <ul>
+            <li><a href={project + 'hardware/basic/r1/'}>基础飞线版</a>和<a href={project + 'hardware/motion/r1/'}>三轴体感版</a>的 GPIO0 留空。</li>
+            <li><a href={project + 'hardware/mp3-audio/r1/'}>DFPlayer Mini 插卡音效版</a>使用同一个包。GPIO0 串 1 kΩ 接模块 RX。</li>
+          </ul>
+          <p class="text-links"><strong><a href={firmware.zip}>下载 CA-01 固件 ZIP</a></strong><a href={firmware.release}>GitHub Release</a><a href={firmware.checksums}>SHA-256 校验文件</a></p>
+          <p>旧版线束、GPIO0 接蜂鸣器或数字功放的版本、R1B 专用板和 T2c 实验板需使用各自的固件。</p>
+        </div>
+        <figure class="doc-figure">
+          <a href={figures + 'ca01-lcd-harness.svg'}><img src={figures + 'ca01-lcd-harness.svg'} alt="CA-01 屏幕接线图，SPI 五根信号线为 GPIO5、6、7、10、20" width="720" height="434" loading="lazy" decoding="async" /></a>
+          <figcaption>以开发板和屏幕丝印确认线束。仅此图所示的 3.3–5 V 屏模块接 USB 同源 5 V。</figcaption>
+        </figure>
+      </div>
+      <p>下载后解压整个 ZIP。<code>flash-manifest.json</code> 列出了镜像、地址和各文件校验值。可用下面的命令计算 ZIP 的 SHA-256，与发布页的校验文件比对。</p>
+      <ul>
+        <li>macOS <code>shasum -a 256 {firmware.filename}</code></li>
+        <li>Windows PowerShell <code>Get-FileHash {firmware.filename} -Algorithm SHA256</code></li>
+      </ul>
       <table class="doc-table">
-        <thead><tr><th scope="col">CA-01 镜像</th><th scope="col">Flash 地址</th><th scope="col">用途</th></tr></thead>
+        <thead><tr><th scope="col">镜像文件</th><th scope="col">Flash 地址</th><th scope="col">用途</th></tr></thead>
         <tbody>{files.map(([name, address, purpose]) =>
           <tr><th scope="row"><code>{name}</code></th><td><code>{address}</code></td><td>{purpose}</td></tr>
         )}</tbody>
       </table>
-      <p>以上地址只适用于这个 CA-01 示例。MAX98357A、R1B 及 T2c 分别用各自的包与地址表。</p>
+      <p><strong>空板首次写入</strong>用上表全部三行。<strong>已有固件</strong>先用 <a href={backupDocs}>Espressif esptool 的 read_flash</a> 备份。若已确认是同一 CA-01 分区布局，更新时只写 <code>app.bin @ 0x10000</code>。分区不明时先保留原板内容。</p>
     </section>
 
     <section class="case-section" id="connect">
-      <h2>2. 打开网页工具并连接串口</h2>
+      <h2>2. 打开 ESP Tool 并连接串口</h2>
       <div class="doc-grid">
         <figure class="doc-figure">
           <a href={figures + 'esptool-connect.webp'}><img src={figures + 'esptool-connect.webp'} alt="ESP Tool 的 Program 区内有 Baudrate 选择器和蓝色 Connect 按钮" width="750" height="268" loading="lazy" decoding="async" /></a>
-          <figcaption>点 Program 区的 Connect。<a href={tool}>界面来源 · Espressif ESP Tool</a></figcaption>
+          <figcaption>在 Program 区点 Connect，浏览器随后会弹出串口选择框。</figcaption>
         </figure>
         <ol class="doc-steps">
-          <li>用桌面 Chrome 或 Edge 打开 <a href={tool}>ESP Tool</a>，USB 数据线接开发板，先关掉占用串口的监视器。</li>
-          <li>在 Program 区点 <strong>Connect</strong>，选拔插开发板时出现或消失的串口。连接后核对工具识别的芯片为 ESP32-C3。</li>
-          <li>连接不上时，按住板上的 BOOT，短按一次 RESET 后松开 BOOT，再点 Connect。先按实际开发板丝印辨认按键。</li>
+          <li>插上开发板，关闭可能占用串口的监视器。打开 <a href={tool} target="_blank" rel="noopener noreferrer">ESP Tool</a>，把 <strong>Baudrate</strong> 设为 <code>115200</code>，点 <strong>Connect</strong>。</li>
+          <li>选拔插开发板时出现或消失的端口。原生 USB 常显示为 macOS 的 <code>usbmodem</code> 或 Windows 的 <code>COM</code> 端口。连接后在工具里确认芯片为 <code>ESP32-C3</code>。</li>
+          <li>如果连不上，按住 <strong>BOOT</strong>，短按一次 <strong>RESET</strong>，再松开 BOOT。重新点 Connect 并选这次出现的端口。</li>
         </ol>
       </div>
     </section>
@@ -76,30 +81,37 @@ const files = [
       <div class="doc-grid">
         <figure class="doc-figure">
           <a href={figures + 'esptool-file-rows.svg'}><img src={figures + 'esptool-file-rows.svg'} alt="三行地址对应 bootloader、partition-table 和 app，Erase all 保持未勾选" width="704" height="330" loading="lazy" decoding="async" /></a>
-          <figcaption>CA-01 完整安装填写示意。地址由实际 ZIP 清单确认。</figcaption>
+          <figcaption>空板首次写入的三行填写示意。</figcaption>
         </figure>
         <ol class="doc-steps">
-          <li>用 <strong>Add File</strong> 给每个 BIN 添加一行，左栏填 Flash Address，右栏选对应文件。文件名和地址逐行对照上表。</li>
-          <li>Flash Mode 与 Flash Frequency 沿用镜像设置。若工具读出的 Flash 容量与包不一致，先查板型。保持 <strong>Erase all</strong> 未勾选。</li>
-          <li>确认后点 <strong>Program</strong>。在终端窗口等三个镜像均写入并显示校验通过，再断开网页串口。</li>
+          <li>用 <strong>Add File</strong> 补足所需行数，左边填地址，右边选择解压出的对应 BIN。逐行与上表核对。</li>
+          <li>把 <strong>Flash Mode</strong>、<strong>Flash Frequency</strong> 和 <strong>Flash Size</strong> 都设为 <code>keep</code>，保留镜像的 DIO、80 MHz、4 MiB 配置。<strong>Erase all</strong> 留空。</li>
+          <li>点 <strong>Program</strong>。等底部日志中每个所选镜像都出现 <code>Hash of data verified.</code>，空板应看到三次。没出现全部校验结果时先查看日志中的报错。</li>
         </ol>
       </div>
-      {review && <div class="install">
-        <script is:inline type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js"></script>
-        <esp-web-install-button manifest={assets + 'web-manifest.json'}>
-          <button slot="activate" type="button">连接并安装 CA-01 候选版</button>
-          <p slot="unsupported">浏览器需支持 Web Serial，请使用桌面 Chrome 或 Edge。</p>
-          <p slot="not-allowed">请从 HTTPS 或本机 localhost 打开。</p>
-        </esp-web-install-button>
-      </div>}
     </section>
 
     <section class="case-section" id="validate">
-      <h2>4. 重启并核对效果</h2>
+      <h2>4. 重启并确认鱼缸运行</h2>
       <ol class="doc-steps">
-        <li>松开 BOOT 后按 RESET，先看裸屏能否出现鱼群，检查颜色、方向和有没有缺画面。</li>
-        <li>完全拔掉 USB 再接回，重复看屏幕能否独立启动。装了三轴时查轻敲与摇晃，装了 DFPlayer 时核对 TF 卡根目录的 <code>MP3</code> 文件夹，再听水声和溅水声。</li>
+        <li><strong>先看屏幕。</strong> 在 Program 区点 <strong>Disconnect</strong>，松开 BOOT，短按 RESET。裸屏应在数秒内显示持续游动的鱼群。检查画面是否完整、方向是否正确。</li>
+        <li><strong>再测冷启动。</strong> 拔掉 USB 让板子完全断电，再接回。鱼群应自动出现。只接屏幕的基础版做到这里即可。</li>
+        <li><strong>按需检查版本。</strong> 在网页 <strong>Console</strong> 区用 <code>115200</code> 点 <strong>Start</strong>，再次选板，点 <strong>Reset</strong> 或短按实物 RESET，找下方启动字段。</li>
       </ol>
+      <figure class="doc-figure">
+        <a href={figures + 'esptool-console.webp'}><img src={figures + 'esptool-console.webp'} alt="ESP Tool 的 Console 区，115200 波特率和 Start、Reset 按钮" width="1360" height="203" loading="lazy" decoding="async" /></a>
+        <figcaption>网页写入后先断开 Program，再用 Console 查看启动输出。</figcaption>
+      </figure>
+      <pre aria-label="CA-01 台架启动日志关键字段"><code>Project name:     lys_ca01_firmware
+App version:      {firmware.version}
+ELF file SHA256:  ad3b4adc5...
+boot sequence: the aquarium</code></pre>
+      <h3>已装选配件时再检查</h3>
+      <ul>
+        <li><strong>DFPlayer Mini</strong> · 把 ZIP 里的 <code>TF/MP3</code> 文件夹复制到 FAT16 或 FAT32 卡的根目录，确认有 <code>MP3/0001.mp3</code> 到 <code>MP3/0004.mp3</code>。断电装卡再上电，鱼缸应有水声。装了主题键时，短按可切换圣诞树和烟花，检查对应音效。</li>
+        <li><strong>三轴模块</strong> · 轻敲观察饲料，短暂摇晃查看水纹。需要排查时可在串口输入 <code>imu</code>，核对 XYZ 会随动作变化。选配件的异常可在裸屏正常启动后单独排查。</li>
+      </ul>
+      <p class="case-notice">包内应用镜像已在 CA-01 台架上烧录并通过显示和 DFPlayer 试听。三文件网页写入和空板冷启动本轮尚未实板复测。</p>
     </section>
 
     <section class="case-section" id="troubleshooting">
@@ -107,9 +119,10 @@ const files = [
       <table class="doc-table">
         <thead><tr><th scope="col">现象</th><th scope="col">处理</th></tr></thead>
         <tbody>
-          <tr><th scope="row">没有串口</th><td>换可传数据的 USB 线，直连电脑，关闭监视器。比较拔插前后的端口列表。</td></tr>
-          <tr><th scope="row">连接或写入中断</th><td>重进下载模式，连接波特率改用 115200，再核对芯片、包和地址。</td></tr>
-          <tr><th scope="row">写入后屏不亮</th><td>松开 BOOT 后重新上电。先查 USB、电源和排针顺序，再查镜像是否匹配该线束。</td></tr>
+          <tr><th scope="row">没有串口</th><td>换 USB 数据线并直连电脑，关闭占用串口的软件。进 BOOT 下载模式后再拔插比对列表。</td></tr>
+          <tr><th scope="row">写入或校验中断</th><td>选 115200，重进下载模式。重新核对芯片、ZIP 校验和文件地址，再重试当前流程。</td></tr>
+          <tr><th scope="row">写完后屏幕无画面</th><td>让 BOOT 保持松开，断电重接。若 Console 有鱼缸启动信息，关电后按图检查屏幕供电和五根信号线。</td></tr>
+          <tr><th scope="row">有鱼但没有声音</th><td>如果装了 DFPlayer，逐项检查 TF 卡根目录的 MP3 文件夹、模块供电和喇叭两线。用 <code>sound test</code> 试听短溅水。</td></tr>
         </tbody>
       </table>
       <p><a href={serialDocs}>Espressif 的 ESP32-C3 串口与下载模式说明</a></p>
@@ -118,6 +131,5 @@ const files = [
 </BaseLayout>
 <style>
   .flash-guide code { overflow-wrap: anywhere; }
-  .install button{font:inherit;color:white;background:#13665a;border:1px solid #13665a;border-radius:.38rem;padding:.55rem .78rem;cursor:pointer}
-  esp-web-install-button:not(:defined){display:none}
+  .flash-guide pre { overflow-x: auto; padding: .75rem 1rem; background: var(--surface-soft, #f1f5f7); }
 </style>
