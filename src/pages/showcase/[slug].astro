@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { canPurchase, series } from '../../data/maker.mjs';
 import { articlePath, articles, isShare, linkedProjects, videoPath, videos } from '../../data/content';
-import { getProjectDelivery, hardwareGuidePath } from '../../data/project-delivery';
+import { aquariumV09, getProjectDelivery, hardwareGuidePath } from '../../data/project-delivery';
 import { fabricationNotes, projects, stageLabels } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -43,6 +43,7 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
       <p>{project.summary}</p>
       <p class="entry-meta">{project.type} · {project.role}</p>
       <nav class="text-links case-jump-links" aria-label="项目详情导航">
+        {project.slug === 'cyber-aquarium' && <a href={aquariumV09.page}>观看 V09 制作视频 →</a>}
         <a href="#project-status">{project.sources.length ? '版本与源码' : '研发状态'} ↓</a>
         {delivery && <a href="#project-hardware">硬件版本与复刻资料 ↓</a>}
         {fabrication && <a href="#project-fabrication">3D 设计与试配 ↓</a>}
@@ -118,7 +119,7 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
             <div><dt>研发</dt><dd>{stage}{details.status !== 'unknown' && <span class="status-detail">{details.statusLabel}</span>}</dd></div>
             <div><dt>源码</dt><dd>{project.sources.length ? '已公开' : '暂无公开入口'}</dd></div>
             <div><dt>许可</dt><dd>{project.license || (project.sources.length ? '以原仓库声明为准' : '暂无公开许可声明')}{project.slug === 'esp32-c3-weather-station' && '（原创代码与说明）'}</dd></div>
-            <div><dt>发布</dt><dd>{project.releaseUrl ? <a href={project.releaseUrl}>{project.release}</a> : project.release || '暂无已确认的正式发布'}</dd></div>
+            <div><dt>发布</dt><dd>{project.slug === 'cyber-aquarium' ? <a href={aquariumV09.release}>V09 视频与复刻资料</a> : project.releaseUrl ? <a href={project.releaseUrl}>{project.release}</a> : project.release || '暂无已确认的正式发布'}</dd></div>
             <div><dt>下载</dt><dd>{project.download ? <a href={project.download}>查看发布文件 ↗</a> : '暂无已确认的下载入口'}</dd></div>
             {purchases.length > 0 && <div><dt>购买</dt><dd>{purchases.map((item) => <a href={item.productUrl}>查看购买渠道</a>)}</dd></div>}
           </dl>
