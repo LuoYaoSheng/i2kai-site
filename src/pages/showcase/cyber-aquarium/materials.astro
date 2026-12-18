@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+const files = '/projects/cyber-aquarium/v08/';
+const downloads = [
+  ['分阶段图册 PDF', 'build-atlas.pdf'],
+  ['A4 原尺寸裁切纸样', 'pet-cutting-template-a4.pdf'],
+  ['高清图与表格 ZIP', 'build-reference.zip'],
+  ['元器件表 CSV', 'parts.csv'],
+  ['接线表 CSV', 'wiring.csv'],
+  ['单台成本 CSV', 'costs.csv'],
+  ['R1B 板级物料 CSV', 'r1b-pcb-bom.csv'],
+  ['文件校验值', 'SHA256SUMS.txt'],
+];
+---
+<BaseLayout title="赛博鱼缸 · 接线、装配与成本" description="按硬件选方案，查看接线、元器件与装配图，用已购零件的分摊价估算单台用料。">
+  <article class="case-detail aquarium-build">
+    <a class="back-link" href="/showcase/cyber-aquarium/">← 赛博鱼缸</a>
+    <header class="page-intro">
+      <h1>接线、装配与成本</h1>
+      <p>用基础飞线版先看鱼游。体感、音效和外壳按需要添加。</p>
+    </header>
+    <section class="case-section">
+      <h2>选件与单台成本</h2>
+      <nav id="nav" aria-label="硬件方案"></nav>
+      <div class="calculator">
+        <div>
+          <p id="kind"></p>
+          <output id="total" aria-live="polite"></output>
+          <p id="pending"></p>
+          <table aria-label="本配置材料费用"><tbody id="tbl"></tbody></table>
+        </div>
+        <div>
+          <div id="opts"></div>
+          <details open><summary>补充缺少的单价</summary><p>自备件可填 0。留空时不计入合计。</p><div id="more"></div></details>
+          <button id="reset" type="button">恢复订单分摊</button>
+        </div>
+      </div>
+      <p>金额按订单实付与单台用量分摊，含订单中列出的运费。以基础飞线版为例，7 根线分摊后约 ¥39.96，USB 数据线自备。</p>
+      <nav id="imgs" aria-label="当前方案的高清图" class="text-links"></nav>
+    </section>
+    <section class="case-section">
+      <h2>自剪透明片</h2>
+      <p>用 0.5 mm 片材剪出两块 25.4 × 25.4 mm 的侧板和一块 24.2 × 35.0 mm 的反射片。按试制尺寸留间隙，反射片上端朝观察者。</p>
+      <video controls playsinline preload="none" width="360" height="640" poster={files + 'pet-lesson-poster.webp'}>
+        <source src={files + 'pet-cutting-assembly.mp4'} type="video/mp4" />
+      </video>
+    </section>
+    <section class="case-section">
+      <h2>下载制作资料</h2>
+      <p>两套外壳的爆炸图和装配顺序收在图册。R1B 板仍处于设计阶段，整板成本、机械配合和实机验证待补充。</p>
+      <ul class="plain-links">
+        {downloads.map(([title, file]) => <li><a href={files + file}>{title}</a></li>)}
+      </ul>
+    </section>
+  </article>
+  <script is:inline>
+
+const plans={"01": ["基础飞线", {"cpu": 1, "lcd": 1, "cube": 1, "wire": 7}, 17.7], "01B": ["自剪透明片", {"cpu": 1, "lcd": 1, "wire": 7}, 81.47], "02": ["三轴体感", {"cpu": 1, "lcd": 1, "cube": 1, "imu": 1, "wire": 11}, 138.47], "03": ["插卡音效", {"cpu": 1, "lcd": 1, "cube": 1, "imu": 1, "mp": 1, "wire": 16}, 191.97], "04": ["数字功放", {"cpu": 1, "lcd": 1, "cube": 1, "imu": 1, "wire": 18}, 256.0], "05A": ["无音频外壳", {"cpu": 1, "lcd": 1, "cube": 1, "imu": 1}, 299.83], "05B": ["插卡音频外壳", {"cpu": 1, "lcd": 1, "cube": 1, "imu": 1, "mp": 1}, 326.2], "06": ["R1B 集成板", {"lcd": 1, "cube": 1}, 375.93]}, part={"cpu": "C3 SuperMini", "lcd": "1.44″ ST7735", "cube": "25.4 mm 棱镜", "wire": "杜邦线", "imu": "LIS3DSH", "mp": "DFPlayer Mini", "kit": "MP3 套装", "key4": "四键模块", "split": "2×6 分线板"},unit={"cpu": 11.685, "lcd": 10.9, "cube": 16.42, "wire": 0.13625, "imu": 3.3, "mp": 5.8, "kit": 14.985, "key4": 1.5, "split": 1.21}, $=id=>document.getElementById(id);
+const label={'pet':'透明片及胶带分摊','press':'常开键','amp':'MAX98357A 模块','tf':'TF 卡','speaker':'喇叭','res':'1 kΩ 电阻','pla':'PLA 每千克单价','fix':'线材、绝缘及五金','board':'板、板上元件及主控','access':'线束、外设及外壳'};
+let key='01',prices={},flags={};
+function draw(){
+ $('nav').innerHTML=Object.entries(plans).map(([k,t])=>'<button data-id="'+k+'" class="'+(key===k?'on':'')+'">'+k+' '+t[0]+'</button>').join('');
+ for(let b of $('nav').children)b.onclick=()=>{key=b.dataset.id;flags={};draw()};
+ let opt=[];
+ if(['03','04'].includes(key))opt.push(['imu','保留三轴体感',true],['press','保留换主题按键',true]);
+ if(key==='03')opt.push(['kit','换成 MP3 套装',false]);
+ if(['03','04'].includes(key)&&flags.press!==false)opt.push(['key4','用四键板代替单键',false]);
+ if(['01','01B','02','03','04'].includes(key))opt.push(['split','加一块分线板',false]);
+ $('opts').innerHTML=opt.map(([k,n,b])=>'<label>'+n+'<input type=checkbox id="'+k+'" '+((flags[k]??b)?'checked':'')+'></label>').join('');
+ opt.forEach(([k])=>$(k).onchange=e=>{flags[k]=e.target.checked;draw()});
+
+ const guideLabels={parts:'元器件表',wiring:'接线图',cost:'成本图',exploded:'爆炸图',assembly:'组装图'};
+ const guideFiles=['wiring','parts','cost',...(key.startsWith('05')?['exploded','assembly']:[])];
+ $('imgs').replaceChildren(...guideFiles.map(type=>{
+   const link=document.createElement('a');
+   link.href='/projects/cyber-aquarium/v08/'+key.toLowerCase()+'-'+type+'.webp';
+   link.textContent=guideLabels[type];
+   return link;
+ }));
+ let q={...plans[key][1]},extra=[];
+ if(key==='01B')extra.push('pet');
+ if(key==='06')extra.push('board','access');
+ if(flags.imu===false){delete q.imu;q.wire-=4}
+ if(key==='03'||key==='04'){
+  if(flags.press===false)q.wire-=2;else if(flags.key4)q.key4=1;else extra.push('press');
+ }
+ if(key==='03'||key==='05B'){
+  extra.push('res');
+  if(flags.kit){delete q.mp;q.kit=1}else extra.push('tf','speaker')
+ }
+ if(key==='04')extra.push('amp','speaker');
+ if(flags.split)q.split=1;
+ if(key==='05B')extra.push('press');
+ if(key.startsWith('05'))extra.push('pla','fix');
+ $('more').innerHTML=extra.map(k=>'<label>'+label[k]+'（元）<input type=number min=0 step=0.01 placeholder="未核价" id="v'+k+'" value="'+(Number.isFinite(Number(prices[k]))?(prices[k]??''):'')+'"></label>').join('')||'本配置按上表计价。';
+ const calc=()=>{
+ let sum=0,miss=[],rows=[];
+ for(let [k,m] of Object.entries(q)){let z=unit[k]*m;sum+=z;rows.push([part[k],m,'¥'+Number(z.toFixed(5))])}
+ for(let k of extra){let value=prices[k],mult=k==='pla'?(key==='05A'?.02397:.02407):1;
+ if(value==null||value===''||Number(value)<0){miss.push(label[k]);continue}
+ let z=mult*Number(value);sum+=z;rows.push([k==='pla'?'打印耗材':label[k],k==='pla'?(mult*1000).toFixed(2)+' g':1,'¥'+z.toFixed(2)])}
+ $('tbl').innerHTML=rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+ $('kind').textContent=plans[key][0]+'　/　'+(miss.length?'已知小计':'单台材料估算');
+ $('total').textContent='¥'+(Math.round(sum*100+1e-7)/100).toFixed(2);
+ $('pending').textContent=(miss.length?'还未计入 '+miss.join('、'):'已计入所选用料。')+(flags.kit?' 套装喇叭规格与项目不同。':'')+(key.startsWith('05')?' 板件按同型号订单价估算。':'');
+ };
+ extra.forEach(k=>$('v'+k).oninput=e=>{prices[k]=e.target.value;calc()});calc();
+}
+$('reset').onclick=()=>{prices={};flags={};draw()};
+
+draw();
+  </script>
+</BaseLayout>
+<style>
+  #nav,#imgs {display:flex;flex-wrap:wrap;gap:.45rem;margin-block:1rem}
+  button {border:1px solid #7895a8;border-radius:6px;background:#f1f6f9;color:#143546;padding:.36rem .65rem;font:inherit;cursor:pointer}
+  button.on {background:#126658;border-color:#126658;color:white}
+  .calculator {display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-block:1rem}
+  .calculator>div {min-width:0}
+  output {display:block;font-size:2.3rem;line-height:1.3;color:#105e50;font-variant-numeric:tabular-nums}
+  #pending {color:#78510e}
+  #opts label,#more label {display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem}
+  #more input {width:7rem;max-width:35%;padding:.25rem}
+  #reset {margin-top:.5rem}
+  table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  td {padding:.35rem;border-bottom:1px solid #ccd7dd;text-align:right}
+  td:first-child {text-align:left}
+  video {max-width:100%;max-height:65vh;aspect-ratio:9/16;object-fit:contain;background:#091b29}
+  @media(max-width:650px) {.calculator {grid-template-columns:1fr}}
+</style>

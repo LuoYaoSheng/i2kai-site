@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { canPurchase, series } from '../../data/maker.mjs';
 import { articlePath, articles, isShare, linkedProjects, videoPath, videos } from '../../data/content';
+import { getProjectDelivery, hardwareGuidePath } from '../../data/project-delivery';
 import { fabricationNotes, projects, stageLabels } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -11,6 +12,7 @@ const { project } = Astro.props as { project: typeof projects[number] };
 const { details } = project;
 const hardware = project.types.some((type) => type === 'Hardware');
 const fabrication = fabricationNotes[project.slug];
+const delivery = getProjectDelivery(project.slug);
 const relatedSeries = series.filter((item) => details.seriesIds.includes(item.id));
 const [posts, allVideos] = await Promise.all([articles(), videos()]);
 const relatedPosts = posts.filter((post) => linkedProjects(post.data).includes(project.slug));
@@ -42,6 +44,7 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
       <p class="entry-meta">{project.type} · {project.role}</p>
       <nav class="text-links case-jump-links" aria-label="项目详情导航">
         <a href="#project-status">{project.sources.length ? '版本与源码' : '研发状态'} ↓</a>
+        {delivery && <a href="#project-hardware">硬件版本与复刻资料 ↓</a>}
         {fabrication && <a href="#project-fabrication">3D 设计与试配 ↓</a>}
         {relatedPosts.length > 0 && <a href="#project-articles">相关文章 ↓</a>}
       </nav>
@@ -80,6 +83,21 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
           <img src={project.image} alt={`${project.title} 的项目配图`} loading="lazy" decoding="async" data-remote={project.image.startsWith('https://') ? true : undefined} />
           <figcaption>{details.imageNote || '原项目配图'}</figcaption>
         </figure>}
+
+        {delivery && <section class="case-section" id="project-hardware">
+          <h2>硬件版本与复刻资料</h2>
+          {project.slug === 'cyber-aquarium' && <p class="text-links">
+            <a href="/showcase/cyber-aquarium/materials/">接线、装配与成本计算 →</a>
+            <a href="/projects/cyber-aquarium/v08/build-atlas.pdf">分阶段图册 PDF</a>
+          </p>}
+
+          <dl class="case-facts hardware-versions">
+            {delivery.variants.map((variant) => <div>
+              <dt><a href={hardwareGuidePath(delivery.slug, variant.id)}>{variant.title} →</a></dt>
+              <dd><span class="entry-meta">{variant.state}</span><br />{variant.summary}</dd>
+            </div>)}
+          </dl>
+        </section>}
 
         <section class="case-section"><h2>{hardware ? '开发过程与验证' : '开发过程与现状'}</h2><p>{project.result}</p></section>
 
@@ -131,3 +149,16 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
     </section>}
   </article>}
 </BaseLayout>
+
+<style>
+  .hardware-versions > div {
+    grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
+  }
+
+  @media (max-width: 560px) {
+    .hardware-versions > div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

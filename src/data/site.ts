@@ -156,6 +156,23 @@ interface ProjectShowcaseCase {
 
 export const projectShowcaseCases: ProjectShowcaseCase[] = [
   {
+    title: 'LYS Cyber Aquarium · 赛博鱼缸',
+    slug: 'cyber-aquarium',
+    type: '研发项目',
+    category: '硬件开发',
+    year: '2026',
+    role: '独立研发',
+    access: '原型研发中',
+    summary: '用微控制器、小屏幕和分光棱镜做一台桌面电子鱼缸。单缸独立运行，体感和音效按硬件版本提供。',
+    challenge: '在有限的屏幕空间里让像素鱼的轮廓可辨，再通过棱镜观察成像。基础版沿用一块 ESP32-C3 和一块小屏幕。',
+    solution: '屏幕平放，棱镜把鱼影反射到正面。音效可用 DFPlayer 插卡，或在飞线样机上改用 MAX98357A。两套方案的接线和固件不同。',
+    result: '已有悬浮成像与两种音频的实拍。三轴读数仍需复测。两套外壳处于试装阶段，R1B 主板尚未下单。多屏实验记录另列。',
+    technologies: ['ESP-IDF', 'ST7735', '三轴运动感知'],
+    platforms: ['ESP32-C3 SuperMini', 'ESP32-S3 实验板'],
+    image: '/projects/cyber-aquarium/ca01-optical-bench-2026-12-11.jpg',
+    resources: [{ kind: 'site', label: '蓝析 BLE 工具箱', href: '/showcase/smart-ble/' }],
+  },
+  {
     title: 'QueueCaller 离线叫号器',
     slug: 'queue-caller',
     type: '研发项目',

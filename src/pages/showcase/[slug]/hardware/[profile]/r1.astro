@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import { hardwareGuidePath, projectDeliveries } from '../../../../../data/project-delivery';
+
+export function getStaticPaths() {
+  return projectDeliveries.flatMap((project) =>
+    project.variants.map((variant) => ({
+      params: { slug: project.slug, profile: variant.id },
+      props: { project, variant },
+    })),
+  );
+}
+
+const { project, variant } = Astro.props;
+const shared = project.variants.find((item) => item.id === variant.reuses);
+---
+<BaseLayout title={`${variant.title} · ${project.name}`} description={variant.summary}>
+  <article class="case-detail">
+    <a class="back-link" href={`/showcase/${project.slug}/#project-hardware`}>← 项目与硬件版本</a>
+    <header class="page-intro case-intro">
+      <p class="entry-meta">{project.name} · R1 原型资料</p>
+      <h1>{variant.title}</h1>
+      <p>{variant.summary}</p>
+      <p class="entry-meta">{variant.state}</p>
+    </header>
+
+    <div class="project-detail-layout">
+      <div class="project-narrative">
+        <section class="case-section">
+          <h2>所需器件</h2>
+          <ul>{variant.parts.map((part) => <li>{part}</li>)}</ul>
+        </section>
+        <section class="case-section">
+          <h2>接线、组装与检查</h2>
+          <ol>{variant.guide.map((step) => <li>{step}</li>)}</ol>
+        </section>
+        <section class="case-section" id="firmware">
+          <h2>固件与烧录</h2>
+          {shared && <p>沿用 <a href={hardwareGuidePath(project.slug, shared.id)}>{shared.title}</a> 的 CA-01 固件配置。</p>}
+          <p>当前发布状态为准备中。候选镜像的安装、升级和恢复流程需在对应板样上验证，下载和网页烧录待开放。</p>
+          <p>已有设备升级前，按对应文档核对现有分区并确认配置与存档的备份方式。</p>
+        </section>
+        <section class="case-section">
+          <h2>蓝析 BLE</h2>
+          <p>鱼缸可独立运行。<a href="/showcase/smart-ble/">蓝析 BLE</a> 的正式鱼缸版本与兼容固件待验证。</p>
+        </section>
+      </div>
+
+      <aside class="project-sidebar" aria-label="硬件与版本">
+        <section>
+          <h2>适用硬件</h2>
+          <dl class="release-list">
+            <div><dt>芯片</dt><dd>{variant.chip.toUpperCase().replace('ESP32', 'ESP32-')}</dd></div>
+            <div><dt>Flash</dt><dd>{variant.flash_mib ? `${variant.flash_mib} MiB 构建配置` : '待实板确认'}</dd></div>
+            <div><dt>屏幕</dt><dd>{variant.screen}</dd></div>
+            <div><dt>发布</dt><dd>准备中</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2>切换硬件版本</h2>
+          <ul class="plain-links">
+            {project.variants.map((item) => <li>
+              <a href={hardwareGuidePath(project.slug, item.id)} aria-current={item.id === variant.id ? 'page' : undefined}>
+                {item.title}
+              </a>
+            </li>)}
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

@@ -21,6 +21,11 @@ export const series = [
 ];
 
 export const projectDetails = {
+  'cyber-aquarium': {
+    status: 'prototype', statusLabel: '分版本验证',
+    imageNote: '2026 年 12 月 11 日 CA-01 光学台架实拍 · 早期屏幕测试画面',
+    openResources: { state: 'not_published', note: '各硬件版本的公开固件、烧录资格和许可仍待确认。' },
+  },
   'queue-caller': {
     status: 'prototype', statusLabel: '样机研发中',
     openResources: { state: 'published', url: 'https://github.com/LuoYaoSheng/queue-caller', license: 'MIT（代码） / CERN-OHL-P v2（原创硬件与3D） / CC BY 4.0（原创文档）', note: '离线基础版源码已在GitHub与Gitee公开；V1为影片版本，V2/V3新版3D已单独标注。第三方和实物资格按各版说明。' },

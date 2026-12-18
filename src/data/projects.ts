@@ -13,6 +13,7 @@ const metadata: Record<string, { types: ProjectType[]; stage: Stage; license?: s
     releaseUrl: 'https://github.com/LuoYaoSheng/open-iot-platform/releases/tag/v0.3.0',
     download: 'https://github.com/LuoYaoSheng/open-iot-platform/releases/download/v0.3.0/open-iot-platform-v0.3.0.zip',
   },
+  'cyber-aquarium': { types: ['Hardware', 'DIY', 'Experiments'], stage: 'Prototype' },
   'queue-caller': { types: ['Hardware', 'DIY'], stage: 'Prototype' },
   'esp32-c3-weather-station': { types: ['IoT', 'Hardware', 'DIY', 'Experiments'], stage: 'Prototype' },
   'modular-ai-robot-kit': { types: ['AI', 'Hardware', 'DIY', 'Experiments'], stage: 'Prototype' },
