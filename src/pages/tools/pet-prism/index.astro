@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { aquariumV09, petPrism } from '../../../data/project-delivery';
+import '../../../styles/aquarium-docs.css';
+---
+<BaseLayout title="PET 分光盒裁切生成器 · 赛博鱼缸" description="按屏幕尺寸生成七片式裁切清单、1:1 A4 纸样和一体折叠插扣图，预览分光片装配。">
+  <article class="case-detail aquarium-doc">
+    <a class="back-link" href="/showcase/cyber-aquarium/">← 赛博鱼缸</a>
+    <header class="page-intro">
+      <h1>PET 分光盒裁切生成器</h1>
+      <p>V{petPrism.version} · 适用于 Mini、Pocket Lab 和 BOX-Lite，也可输入自己的尺寸。</p>
+      <nav class="text-links" aria-label="裁切工具入口">
+        <a href={petPrism.artifact}>打开裁切工具 →</a>
+        <a href={petPrism.artifact} download={petPrism.filename}>下载离线 HTML</a>
+        <a href={aquariumV09.page}>赛博鱼缸复刻指南</a>
+        {!petPrism.sourceUrl ? <a href="#source">工具源码</a> : <a href={petPrism.sourceUrl}>开源源码</a>}
+        <a href="#video">操作视频</a>
+      </nav>
+      <p>离线使用时，用浏览器打开下载的 HTML。</p>
+    </header>
+
+    <section class="case-section" id="guide">
+      <h2>测量与裁切</h2>
+      <ol class="doc-steps">
+        <li>点亮屏幕，量发光区域的两边。已有棱镜外形的尺寸时，改选「目标盒体外尺寸」。横屏以长边作正面宽，竖屏以短边作正面宽。</li>
+        <li>从「尺寸与数量」核对七片规格并下载 CSV。需要纸样时，可选共边的「A4 标准裁切」或包含折线、定位耳和六个槽的「一体折叠插扣」。Pocket Lab 和 BOX-Lite 的亮区为候选值，制作前先实量。</li>
+        <li>打印或保存 PDF 选 A4、实际大小（100%）并关闭页眉页脚。用尺量 100 mm 校准线。图样超出 A4 时需改用更大的纸。</li>
+      </ol>
+    </section>
+
+    <section class="case-section" id="fold">
+      <h2>折叠和 45° 分光片定位</h2>
+      <p>按 0.5 mm PET 的图样裁轮廓和槽孔。沿折线抬起分光片，围拢左右侧板，让两个定位耳穿入侧板斜槽。点「定位特写」查看定位耳和 45° 斜槽，之后合上侧缝、底盖和顶盖。</p>
+      <p>试装时依次检查折弯、回弹、耳槽干涉，再检查成像亮度和重影。这些实物项目仍待验证。</p>
+    </section>
+
+    <section class="case-section" id="source">
+      <h2>源码与反馈</h2>
+      {petPrism.sourceUrl
+        ? <p><a href={petPrism.sourceUrl}>赛博鱼缸仓库内对应版本源码</a></p>
+        : <p>工具源码由 LYS Cyber Aquarium 项目维护。公开仓库入口待审核。</p>}
+      <p><a href="/contact/">反馈裁切或试装结果</a>时请附工具版本、预设、板厚、实量尺寸与校准线长度。</p>
+    </section>
+
+    <section class="case-section" id="video">
+      <h2>操作视频</h2>
+      <p>裁切与折叠演示待补。<a href={aquariumV09.page}>查看现有 V09 图文复刻指南</a>。</p>
+    </section>
+  </article>
+</BaseLayout>

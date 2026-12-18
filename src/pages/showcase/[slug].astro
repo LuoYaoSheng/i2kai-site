@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { canPurchase, series } from '../../data/maker.mjs';
 import { articlePath, articles, isShare, linkedProjects, videoPath, videos } from '../../data/content';
-import { aquariumCa01, aquariumV09, getProjectDelivery, hardwareGuidePath } from '../../data/project-delivery';
+import { aquariumCa01, aquariumV09, getProjectDelivery, hardwareGuidePath, petPrism } from '../../data/project-delivery';
 import { fabricationNotes, projects, stageLabels } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -44,6 +44,7 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
       <p class="entry-meta">{project.type} · {project.role}</p>
       <nav class="text-links case-jump-links" aria-label="项目详情导航">
         {project.slug === 'cyber-aquarium' && <>
+          <a href={petPrism.page}>分光盒裁切生成器 →</a>
           <a href={aquariumV09.page}>复刻指南 →</a>
           <a href={aquariumCa01.guide}>固件下载与网页烧录 →</a>
         </>}
@@ -92,7 +93,12 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
           <h2>硬件版本与复刻资料</h2>
           {project.slug === 'cyber-aquarium' && <p class="text-links">
             <a href="/showcase/cyber-aquarium/materials/">接线、装配与成本计算 →</a>
-            <a href="/showcase/cyber-aquarium/pet/">PET 裁切计算器 →</a>
+            <a href={petPrism.page}>在线裁切 V{petPrism.version}</a>
+            <a href={petPrism.artifact} download={petPrism.filename}>下载离线 HTML</a>
+            <a href={petPrism.sourceUrl || petPrism.page + '#source'}>{petPrism.sourceUrl ? '开源源码' : '工具源码'}</a>
+            <a href={petPrism.page + '#guide'}>裁切复刻教程</a>
+            <a href={petPrism.page + '#video'}>裁切操作视频</a>
+            <a href="/showcase/cyber-aquarium/pet/">V09 七片计算器</a>
             <a href={aquariumCa01.guide}>固件下载与网页烧录 →</a>
             <a href="/projects/cyber-aquarium/v08/build-atlas.pdf">分阶段图册 PDF</a>
           </p>}

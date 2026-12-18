@@ -1,6 +1,14 @@
 import aquarium from './delivery/cyber-aquarium.json';
+import petPrismRelease from './delivery/pet-prism.json';
 
 export const projectDeliveries = [aquarium];
+
+export const petPrism = {
+  ...petPrismRelease,
+  page: '/tools/pet-prism/',
+  artifact: `/projects/cyber-aquarium/tools/pet-prism/v${petPrismRelease.version}.html`,
+  filename: petPrismRelease.sourcePath.split('/').at(-1),
+};
 
 export const aquariumV09 = {
   page: '/showcase/cyber-aquarium/v09/',
