@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../../../layouts/BaseLayout.astro';
 import { hardwareGuidePath, projectDeliveries } from '../../../../../data/project-delivery';
+import '../../../../../styles/aquarium-docs.css';
 
 export function getStaticPaths() {
   return projectDeliveries.flatMap((project) =>
@@ -13,9 +14,21 @@ export function getStaticPaths() {
 
 const { project, variant } = Astro.props;
 const shared = project.variants.find((item) => item.id === variant.reuses);
+const aquariumFigures: Record<string, Array<[string, string]>> = {
+  basic: [['v09/ca01-lcd-harness.svg', '基础飞线七根线']],
+  motion: [['v08/02-wiring.webp', '屏幕与三轴传感器接线']],
+  'mp3-audio': [['v08/03-wiring.webp', '屏幕、传感器与 DFPlayer 接线']],
+  'i2s-audio': [['v08/04-wiring.webp', '数字功放台架接线']],
+  modular: [
+    ['v08/05a-assembly.webp', '无音频外壳组装'],
+    ['v08/05b-assembly.webp', '插卡音频外壳组装'],
+  ],
+  pcb: [['v08/06-wiring.webp', 'R1B 接口设计预览']],
+};
+const figures = project.slug === 'cyber-aquarium' ? aquariumFigures[variant.id] ?? [] : [];
 ---
 <BaseLayout title={`${variant.title} · ${project.name}`} description={variant.summary}>
-  <article class="case-detail">
+  <article class="case-detail aquarium-doc">
     <a class="back-link" href={`/showcase/${project.slug}/#project-hardware`}>← 项目与硬件版本</a>
     <header class="page-intro case-intro">
       <p class="entry-meta">{project.name} · R1 原型资料</p>
@@ -32,7 +45,13 @@ const shared = project.variants.find((item) => item.id === variant.reuses);
         </section>
         <section class="case-section">
           <h2>接线、组装与检查</h2>
-          <ol>{variant.guide.map((step) => <li>{step}</li>)}</ol>
+          {figures.length > 0 && <div class={figures.length > 1 ? 'doc-grid' : undefined}>
+            {figures.map(([file, label]) => <figure class="doc-figure">
+              <a href={'/projects/cyber-aquarium/' + file}><img src={'/projects/cyber-aquarium/' + file} alt={label} loading="lazy" decoding="async" /></a>
+              <figcaption>{label} · 点图查看原尺寸</figcaption>
+            </figure>)}
+          </div>}
+          <ol class="doc-steps">{variant.guide.map((step) => <li>{step}</li>)}</ol>
         </section>
         <section class="case-section" id="firmware">
           <h2>固件与烧录</h2>
