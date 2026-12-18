@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+const project = '/showcase/cyber-aquarium/';
+const review = process.env.I2KAI_AQUARIUM_FLASH_REVIEW === '1';
+const assets = '/aquarium-flash-review/';
+---
+<BaseLayout title="固件下载与网页烧录 · 赛博鱼缸" description="核对 CA-01 线束，了解固件包、USB 数据线、浏览器串口和烧录后的检查步骤。">
+  <article class="case-detail flash-guide">
+    <a class="back-link" href={project}>← 赛博鱼缸</a>
+    <header class="page-intro">
+      <h1>固件下载与网页烧录</h1>
+      <p>先对照板、屏幕和线束确认硬件版本。相同的 ESP32-C3 芯片也可能使用不同的引脚和 Flash 分区。</p>
+    </header>
+
+    <section class="case-section" id="download">
+      <h2>下载对应版本的 BIN 包</h2>
+      <p>本页以 CA-01 插卡音效版为例，硬件为 ESP32-C3 SuperMini（4 MiB）、1.44 英寸 ST7735 和 DFPlayer Mini。<a href={project + 'hardware/mp3-audio/r1/'}>对照该版本的接线</a>。</p>
+      {review ? <aside class="case-notice">
+        <strong>本地候选 · c79cf3ceb704</strong>
+        <p>已校验构建产物和分区。仅用于对应样机的首次安装评估，实际烧录、冷启动和数据保留待核验。</p>
+        <p class="text-links">
+          <a href={assets + 'mp3-audio-c79cf3ceb704-REVIEW.zip'} download>下载 CA-01 固件 ZIP</a>
+          <a href={assets + 'SHA256SUMS.txt'}>查看 ZIP 的 SHA-256</a>
+        </p>
+      </aside> : <aside class="case-notice">
+        <strong>固件下载待开放</strong>
+        <p>目前可查看对应接线和烧录步骤。候选镜像的实机复测及公开许可待确认。</p>
+      </aside>}
+      <p>解压 ZIP 后，先读 <code>flash-manifest.json</code>，核对版本、芯片、Flash 容量和每个文件的地址。完整安装需要引导程序、分区表和应用三个文件。TF 音源包按版本说明复制到卡中。</p>
+      <details>
+        <summary>查看本例的完整安装地址</summary>
+        <table>
+          <thead><tr><th scope="col">镜像</th><th scope="col">Flash 地址</th></tr></thead>
+          <tbody>
+            <tr><td><code>bootloader.bin</code></td><td><code>0x0000</code></td></tr>
+            <tr><td><code>partition-table.bin</code></td><td><code>0x8000</code></td></tr>
+            <tr><td><code>app.bin</code></td><td><code>0x10000</code></td></tr>
+          </tbody>
+        </table>
+        <p>地址只对应这个 CA-01 候选。旧设备升级前先备份数据，按对应版本的升级说明操作。T2c 系列用各自的分区布局。</p>
+      </details>
+    </section>
+
+    <section class="case-section" id="web-flash">
+      <h2>在浏览器里烧录</h2>
+      <ol>
+        <li>用桌面 Chrome 或 Edge 打开本页。把板子用 USB 数据线连接电脑，关掉占用串口的监视器和烧录工具。</li>
+        <li>点击对应版本的「连接并安装」，在浏览器的设备选择框中选开发板对应的串口。可以拔插一次，确认哪一个端口是它。</li>
+        <li>再次核对板型和镜像版本，按照提示安装。首次安装会写入该版本的引导程序、分区表和应用。需要保留的资料先备份。擦除全部数据只用于明确需要清空的板。</li>
+        <li>等待写入完成，再按 RESET 或重新插拔 USB。核对裸屏出现鱼群；有体感和音频时，再查轻敲、摇晃和声音。</li>
+      </ol>
+      {review && <div class="install">
+        <script is:inline type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js"></script>
+        <esp-web-install-button manifest={assets + 'web-manifest.json'}>
+          <button slot="activate" type="button">连接并安装 CA-01 候选版</button>
+          <p slot="unsupported">浏览器需支持 Web Serial，请使用桌面 Chrome 或 Edge。</p>
+          <p slot="not-allowed">请从 HTTPS 或本机 localhost 打开。</p>
+        </esp-web-install-button>
+      </div>}
+      <p>已拿到对应的完整安装包时，也可使用 <a href="https://espressif.github.io/esptool-js/">Espressif 网页烧录工具</a>，在连接后逐项添加 BIN，填入该包清单列出的地址，再执行 Program。</p>
+      <details>
+        <summary>找不到端口或写完后屏幕没亮</summary>
+        <ul>
+          <li>换确认可传数据的 USB 线，排除占用。需手动进下载模式时，在 SuperMini 上按住 BOOT，短按 RESET，再松开 BOOT 后重连。</li>
+          <li>写完若仍停在下载模式，不按 BOOT，点一下 RESET 或重新插拔。能运行但没有画面时，先核对屏幕型号和该版本的接线表。</li>
+          <li>连续失败先保留错误信息和原备份，确认板型再试。</li>
+        </ul>
+        <p><a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/get-started/establish-serial-connection.html">Espressif 的 ESP32-C3 串口连接说明</a></p>
+      </details>
+    </section>
+  </article>
+</BaseLayout>
+<style>
+  .flash-guide li{margin:.48rem 0}
+  .flash-guide table{border-collapse:collapse;margin:.6rem 0}
+  .flash-guide th,.flash-guide td{text-align:left;padding:.35rem .9rem .35rem 0;border-bottom:1px solid #c8dbd7}
+  .flash-guide details summary{cursor:pointer}
+  .install button{font:inherit;color:white;background:#13665a;border:1px solid #13665a;border-radius:.38rem;padding:.55rem .78rem;cursor:pointer}
+  esp-web-install-button:not(:defined){display:none}
+</style>

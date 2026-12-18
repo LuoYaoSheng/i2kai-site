@@ -38,6 +38,7 @@ const shared = project.variants.find((item) => item.id === variant.reuses);
           <h2>固件与烧录</h2>
           {shared && <p>沿用 <a href={hardwareGuidePath(project.slug, shared.id)}>{shared.title}</a> 的 CA-01 固件配置。</p>}
           <p>当前发布状态为准备中。候选镜像的安装、升级和恢复流程需在对应板样上验证，下载和网页烧录待开放。</p>
+          {project.slug === 'cyber-aquarium' && <p><a href="/showcase/cyber-aquarium/flash/">查看固件下载与网页烧录教程 →</a></p>}
           <p>已有设备升级前，按对应文档核对现有分区并确认配置与存档的备份方式。</p>
         </section>
         <section class="case-section">
