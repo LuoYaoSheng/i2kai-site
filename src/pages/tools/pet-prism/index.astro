@@ -10,14 +10,18 @@ import '../../../styles/aquarium-docs.css';
       <h1>PET 分光盒裁切生成器</h1>
       <p>V{petPrism.version} · 适用于 Mini、Pocket Lab 和 BOX-Lite，也可输入自己的尺寸。</p>
       <nav class="text-links" aria-label="裁切工具入口">
-        <a href={petPrism.artifact}>打开裁切工具 →</a>
-        <a href={petPrism.artifact} download={petPrism.filename}>下载离线 HTML</a>
+        <a id="pet-prism-launch" href="#run" data-payload={petPrism.download} data-sha256={petPrism.sha256}>打开裁切工具 →</a>
+        <a href={petPrism.download} download={petPrism.filename}>下载离线 HTML</a>
         <a href={aquariumV09.page}>赛博鱼缸复刻指南</a>
         {!petPrism.sourceUrl ? <a href="#source">工具源码</a> : <a href={petPrism.sourceUrl}>开源源码</a>}
         <a href="#video">操作视频</a>
       </nav>
       <p>离线使用时，用浏览器打开下载的 HTML。</p>
+      <p id="pet-prism-status" role="status"></p>
+      <noscript><p>请启用 JavaScript，或下载离线 HTML。</p></noscript>
     </header>
+
+    <iframe id="run" title="PET 分光盒裁切工具" hidden></iframe>
 
     <section class="case-section" id="guide">
       <h2>测量与裁切</h2>
@@ -49,3 +53,61 @@ import '../../../styles/aquarium-docs.css';
     </section>
   </article>
 </BaseLayout>
+
+<style>
+  #run {
+    width: 100%;
+    min-height: 65vh;
+    border: 1px solid var(--line, #dbe4e8);
+  }
+</style>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('#pet-prism-launch');
+  const frame = document.querySelector<HTMLIFrameElement>('iframe#run');
+  const status = document.getElementById('pet-prism-status');
+
+  frame?.addEventListener('load', () => {
+    const body = frame.contentDocument?.body;
+    if (!body || frame.hidden) return;
+
+    const resize = () => { frame.style.height = Math.ceil(body.getBoundingClientRect().height) + 'px'; };
+    new ResizeObserver(resize).observe(body);
+    resize();
+    frame.scrollIntoView({ block: 'start' });
+  });
+
+  async function openTool() {
+    if (!frame || !status || !link?.dataset.payload || !link.dataset.sha256) return;
+    if (!frame.hidden) {
+      frame.scrollIntoView({ block: 'start' });
+      return;
+    }
+    if (link.getAttribute('aria-busy') === 'true') return;
+    link.setAttribute('aria-busy', 'true');
+    status.textContent = '正在打开裁切工具…';
+
+    try {
+      const response = await fetch(link.dataset.payload);
+      if (!response.ok) throw new Error('PET prism artifact unavailable');
+      const bytes = await response.arrayBuffer();
+      const digest = await crypto.subtle.digest('SHA-256', bytes);
+      const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+      if (hex !== link.dataset.sha256) throw new Error('PET prism artifact checksum mismatch');
+      frame.hidden = false;
+      frame.src = URL.createObjectURL(new Blob([bytes], { type: 'text/html;charset=utf-8' }));
+      history.replaceState(null, '', '#run');
+      status.textContent = '';
+    } catch {
+      status.textContent = '无法打开裁切工具。请重试，或下载离线 HTML 后打开。';
+    } finally {
+      link.removeAttribute('aria-busy');
+    }
+  }
+
+  link?.addEventListener('click', (event) => {
+    event.preventDefault();
+    void openTool();
+  });
+  if (location.hash === '#run') void openTool();
+</script>

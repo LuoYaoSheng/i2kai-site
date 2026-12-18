@@ -10,3 +10,5 @@
 请在源仓库修复工具行为并生成新版本，由同步脚本更新官网制品。
 
 V0.3 的许可为 MIT，范围限鱼缸仓库的 `tools/pet-prism/`。公开源码目标为 GitHub `LuoYaoSheng/lys-cyber-aquarium`。通过匿名访问校验固定版本与 SHA-256 后，再更新 `sourceUrl`。两域发布使用同一份经审核的 Astro 构建产物，canonical 与 Sitemap 以 i2kai.com 为准。
+
+官网同时生成字节相同的 `.html.txt` 响应。下载以 HTML 文件名保存，在线入口核对 SHA-256 后用浏览器打开原始字节。这样可以保留独立 HTML 的许可声明和离线行为。

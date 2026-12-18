@@ -94,7 +94,7 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
           {project.slug === 'cyber-aquarium' && <p class="text-links">
             <a href="/showcase/cyber-aquarium/materials/">接线、装配与成本计算 →</a>
             <a href={petPrism.page}>在线裁切 V{petPrism.version}</a>
-            <a href={petPrism.artifact} download={petPrism.filename}>下载离线 HTML</a>
+            <a href={petPrism.download} download={petPrism.filename}>下载离线 HTML</a>
             <a href={petPrism.sourceUrl || petPrism.page + '#source'}>{petPrism.sourceUrl ? '开源源码' : '工具源码'}</a>
             <a href={petPrism.page + '#guide'}>裁切复刻教程</a>
             <a href={petPrism.page + '#video'}>裁切操作视频</a>
