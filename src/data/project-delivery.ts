@@ -3,10 +3,13 @@ import petPrismRelease from './delivery/pet-prism.json';
 
 export const projectDeliveries = [aquarium];
 
+const petPrismArtifact = `/projects/cyber-aquarium/tools/pet-prism/v${petPrismRelease.version}.html`;
+
 export const petPrism = {
   ...petPrismRelease,
   page: '/tools/pet-prism/',
-  artifact: `/projects/cyber-aquarium/tools/pet-prism/v${petPrismRelease.version}.html`,
+  artifact: petPrismArtifact,
+  download: petPrismArtifact + '.txt',
   filename: petPrismRelease.sourcePath.split('/').at(-1),
 };
 

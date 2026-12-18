@@ -17,7 +17,8 @@ if (!/^\d+\.\d+(?:\.\d+)?$/.test(version) || sourcePath !== expectedSource ||
 }
 
 const artifactPath = `projects/cyber-aquarium/tools/pet-prism/v${version}.html`;
-const destination = join(root, 'public', artifactPath);
+// A non-HTML response keeps CDN features from rewriting the offline download.
+const artifactPaths = [artifactPath, artifactPath + '.txt'];
 const [directory, extra] = process.argv.slice(2);
 if (extra) throw new Error('Usage: node scripts/sync-pet-prism.mjs [AQUARIUM_CHECKOUT | --check-dist]');
 
@@ -27,20 +28,25 @@ function verify(bytes, origin) {
 }
 
 if (!directory || directory === '--check-dist') {
-  verify(readFileSync(destination), 'public');
-  if (directory === '--check-dist') verify(readFileSync(join(root, 'dist', artifactPath)), 'dist');
+  for (const artifact of artifactPaths) {
+    verify(readFileSync(join(root, 'public', artifact)), 'public/' + artifact);
+    if (directory === '--check-dist') verify(readFileSync(join(root, 'dist', artifact)), 'dist/' + artifact);
+  }
 } else {
   const result = candidate ? null : spawnSync('git', ['-C', directory, 'show', `${sourceCommit}:${sourcePath}`]);
   if (result && result.status !== 0) throw new Error('Cannot read the pinned artifact from the Aquarium Git repository');
   const bytes = result ? result.stdout : readFileSync(join(directory, sourcePath));
   verify(bytes, 'Aquarium source');
-  mkdirSync(dirname(destination), { recursive: true });
-  const scratch = destination + '.' + randomUUID();
-  try {
-    writeFileSync(scratch, bytes, { flag: 'wx' });
-    renameSync(scratch, destination);
-  } finally {
-    rmSync(scratch, { force: true });
+  for (const artifact of artifactPaths) {
+    const destination = join(root, 'public', artifact);
+    mkdirSync(dirname(destination), { recursive: true });
+    const scratch = destination + '.' + randomUUID();
+    try {
+      writeFileSync(scratch, bytes, { flag: 'wx' });
+      renameSync(scratch, destination);
+    } finally {
+      rmSync(scratch, { force: true });
+    }
   }
 }
 
