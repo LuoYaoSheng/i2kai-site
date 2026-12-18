@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { aquariumV09 } from '../../../data/project-delivery';
+import { aquariumCa01, aquariumV09 } from '../../../data/project-delivery';
 import '../../../styles/aquarium-docs.css';
 
 const project = '/showcase/cyber-aquarium/';
@@ -69,7 +69,7 @@ const enclosure = diagrams + '05a-exploded.webp';
       <ol class="doc-steps">
         <li>拔掉 USB，核对屏幕排针顺序为 GND、VCC、SCL、SDA、RES、DC、CS、BLK。丝印或供电规格与图不同，先查实际屏板规格。</li>
         <li>按图接线。这款屏模块的 VCC 接同源 USB 5V，GPIO 逻辑是 3.3 V，BLK 悬空。5V 只接屏模块 VCC，屏和主控共地。</li>
-        <li>已有同线束固件时，接 USB，看裸屏是否出现完整鱼群且方向正确。空板先按<a href={project + 'flash/'}>烧录步骤</a>确认有匹配的固件包。</li>
+        <li>空板先按<a href={aquariumCa01.guide}>图文步骤下载并烧录 CA-01 固件</a>。上电后看裸屏是否出现完整鱼群，检查画面方向。</li>
       </ol>
       <p><a href={project + 'hardware/basic/r1/'}>基础版版本说明</a> · <a href={diagrams + 'wiring.csv'}>接线表 CSV</a></p>
     </section>
@@ -118,7 +118,7 @@ const enclosure = diagrams + '05a-exploded.webp';
         </figure>
         <div>
           <p>解压匹配硬件的 ZIP，先核对芯片、Flash 容量、镜像名和目标地址。按图文教程连接、逐项加 BIN、写入并重启。</p>
-          <p><a href={project + 'flash/'}>查看烧录图文与地址表</a>。公开 BIN 包待实机复测与许可确认，空板暂无法从官网直接安装。</p>
+          <p class="text-links"><a href={aquariumCa01.zip}>下载 CA-01 固件 ZIP</a><a href={aquariumCa01.guide}>网页烧录与启动验收 →</a></p>
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { canPurchase, series } from '../../data/maker.mjs';
 import { articlePath, articles, isShare, linkedProjects, videoPath, videos } from '../../data/content';
-import { aquariumV09, getProjectDelivery, hardwareGuidePath } from '../../data/project-delivery';
+import { aquariumCa01, aquariumV09, getProjectDelivery, hardwareGuidePath } from '../../data/project-delivery';
 import { fabricationNotes, projects, stageLabels } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -43,7 +43,10 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
       <p>{project.summary}</p>
       <p class="entry-meta">{project.type} · {project.role}</p>
       <nav class="text-links case-jump-links" aria-label="项目详情导航">
-        {project.slug === 'cyber-aquarium' && <a href={aquariumV09.page}>复刻指南 →</a>}
+        {project.slug === 'cyber-aquarium' && <>
+          <a href={aquariumV09.page}>复刻指南 →</a>
+          <a href={aquariumCa01.guide}>固件下载与网页烧录 →</a>
+        </>}
         <a href="#project-status">{project.sources.length ? '版本与源码' : '研发状态'} ↓</a>
         {delivery && <a href="#project-hardware">硬件版本与复刻资料 ↓</a>}
         {fabrication && <a href="#project-fabrication">3D 设计与试配 ↓</a>}
@@ -90,7 +93,7 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
           {project.slug === 'cyber-aquarium' && <p class="text-links">
             <a href="/showcase/cyber-aquarium/materials/">接线、装配与成本计算 →</a>
             <a href="/showcase/cyber-aquarium/pet/">PET 裁切计算器 →</a>
-            <a href="/showcase/cyber-aquarium/flash/">固件与网页烧录 →</a>
+            <a href={aquariumCa01.guide}>固件下载与网页烧录 →</a>
             <a href="/projects/cyber-aquarium/v08/build-atlas.pdf">分阶段图册 PDF</a>
           </p>}
 

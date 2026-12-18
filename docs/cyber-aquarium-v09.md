@@ -49,10 +49,16 @@
 
 ![ESP Tool 三行 BIN 与 Flash 地址示意](https://i2kai.com/projects/cyber-aquarium/v09/esptool-file-rows.svg)
 
-公开 BIN 包待实机复测与许可确认。已有匹配包时，解压整个 ZIP，查看 `flash-manifest.json` 并核对芯片、Flash 容量和地址。这个 CA-01 完整安装示例为 `bootloader.bin @ 0x0000`、`partition-table.bin @ 0x8000`、`app.bin @ 0x10000`，其他板型用其匹配的清单。
+[下载 CA-01 1.3.0 固件 ZIP](https://github.com/LuoYaoSheng/i2kai-site/releases/download/aquarium-v09/cyber-aquarium-ca01-dfplayer-1.3.0.zip) · [SHA-256 校验文件](https://github.com/LuoYaoSheng/i2kai-site/releases/download/aquarium-v09/SHA256SUMS.txt)
 
-1. 用桌面 Chrome 或 Edge 打开 [Espressif ESP Tool](https://espressif.github.io/esptool-js/)，接 USB 数据线，在 Program 区点 Connect。
-2. 确认端口与芯片，逐行添加 BIN 和地址。已有设备先备份，保留 Erase all 未勾选，再点 Program。
-3. 等写入和校验完成，断开网页串口。松开 BOOT 后按 RESET，再拔插 USB 检查冷启动。先验裸屏；选装部件逐项检查。
+适用于 ESP32-C3 SuperMini（4 MiB）、1.44 英寸 ST7735 和上图 CA-01 顺序线束。基础、三轴体感和 DFPlayer Mini 插卡音效版共用此固件。旧线束、数字功放、蜂鸣器、R1B 和 T2c 使用各自的固件。
 
-[完整烧录截图与排查](https://i2kai.com/showcase/cyber-aquarium/flash/) · [高清图与表格 ZIP](https://i2kai.com/projects/cyber-aquarium/v08/build-reference.zip)
+1. 校验并解压 ZIP。空板需要三行文件，依次是 `bootloader.bin @ 0x0000`、`partition-table.bin @ 0x8000` 和 `app.bin @ 0x10000`。已有设备先备份，确认分区相同再单写应用。
+2. 用桌面 Chrome 或 Edge 打开 [Espressif ESP Tool](https://espressif.github.io/esptool-js/)，接 USB 数据线。在 Program 区选 115200，点 Connect，核对芯片为 ESP32-C3。
+3. 用 Add File 填入所需镜像及地址。Flash Mode、Frequency 和 Size 均选 keep，Erase all 留空。点 Program，确认每个所选文件都出现 `Hash of data verified.`。
+4. 点 Disconnect，松开 BOOT 后按 RESET。看到裸屏持续显示鱼群后，拔掉 USB 再插回，确认鱼群自动出现。需要核对镜像时，在 Console 启动日志里找 `App version: 1.3.0` 和 `ELF file SHA256: ad3b4adc5...`。
+5. 装了 DFPlayer 时，把包内 `TF/MP3` 复制到 TF 卡根目录，断电装卡后检查水声和主题音效。
+
+公开包的应用镜像已通过 CA-01 台架烧录和试听。整包网页写入与空板冷启动待实板复测。
+
+[完整烧录图文与故障排查](https://i2kai.com/showcase/cyber-aquarium/flash/) · [高清图与表格 ZIP](https://i2kai.com/projects/cyber-aquarium/v08/build-reference.zip)
