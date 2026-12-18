@@ -5,5 +5,6 @@
   "sourceStatus": "PINNED_COMMIT",
   "sourceUrl": "https://github.com/LuoYaoSheng/lys-cyber-aquarium/tree/52f64e1f7d2d737495fe696819146b627dac9dc5",
   "license": "MIT",
-  "sha256": "2d4d58a7e99f630c5a4dfc5b95f6717ab5fe8663b54675530836f836adb15cff"
+  "sha256": "2d4d58a7e99f630c5a4dfc5b95f6717ab5fe8663b54675530836f836adb15cff",
+  "releaseUrl": "https://github.com/LuoYaoSheng/lys-cyber-aquarium/releases/tag/v0.3"
 }
