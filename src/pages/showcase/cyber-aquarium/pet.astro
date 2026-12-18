@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { aquariumV09 } from '../../../data/project-delivery';
+import { aquariumV09, petPrism } from '../../../data/project-delivery';
 import { splitter } from '../../../lib/pet-splitter.mjs';
 import '../../../styles/aquarium-docs.css';
 const example = splitter('screen', 26.86, 26.86, 0.5, 0.5, 0.1, 0.45)!;
@@ -14,6 +14,7 @@ const figures = '/projects/cyber-aquarium/v09/';
       <h1>PET 分光盒裁切计算器</h1>
       <p>用六块透明板围成盒子，再放入一块 45° 分光片。尺寸按 0.5 mm 片材试算，七片盒的亮度和重影仍待实物对比。</p>
       <nav class="text-links" aria-label="PET 裁切目录">
+        <a href={petPrism.page}>V{petPrism.version} 裁切生成器</a>
         <a href="#measure">测量</a><a href="#calculate">算尺寸</a><a href="#cut">打印与裁切</a><a href="#assemble">组装</a>
       </nav>
     </header>

@@ -176,9 +176,17 @@ async (page) => {
 
   await page.goto(root + '/projects/');
   await page.getByLabel('项目类型').selectOption('Hardware');
-  add('hardware filtering lists the three projects without duplicating QueueCaller',
-    await page.locator('#project-results [data-filter-row]:visible').count() === 3
-    && await page.locator('#project-results a[href="/showcase/queue-caller/"]').count() === 1);
+  const hardwareRoutes = await page.locator('#project-results [data-filter-row]:visible').evaluateAll(rows =>
+    rows.map(row => row.querySelector('a').getAttribute('href')).sort(),
+  );
+  const expectedHardwareRoutes = [
+    '/showcase/cyber-aquarium/',
+    '/showcase/esp32-c3-weather-station/',
+    '/showcase/modular-ai-robot-kit/',
+    '/showcase/queue-caller/',
+  ];
+  add('hardware filtering lists each current hardware project once',
+    JSON.stringify(hardwareRoutes) === JSON.stringify(expectedHardwareRoutes), hardwareRoutes);
   await page.getByRole('searchbox').fill('weather');
   add('project search combines with category', await page.locator('#project-results [data-filter-row]:visible').count() === 1 && await page.locator('#project-results a[href="/showcase/esp32-c3-weather-station/"]').isVisible());
 

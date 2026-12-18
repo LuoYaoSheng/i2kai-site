@@ -158,6 +158,14 @@ for name in ('astro.config.mjs', '.github/workflows/deploy.yml', 'package-lock.j
     if old != (ROOT / name).read_bytes():
         errors.append(f'changed protected configuration {name}')
 
+pet_prism_check = subprocess.run(
+    ['node', 'scripts/sync-pet-prism.mjs', '--check-dist'], cwd=ROOT, capture_output=True, text=True,
+)
+if pet_prism_check.returncode:
+    errors.append(f'PET prism asset verification failed: {pet_prism_check.stderr.strip()}')
+if '/tools/pet-prism/' not in pages:
+    errors.append('missing PET prism tool landing page')
+
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 sitemap_routes = set()
 for file in DIST.glob('sitemap-*.xml'):

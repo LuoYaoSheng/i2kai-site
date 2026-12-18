@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { aquariumCa01, aquariumV09 } from '../../../data/project-delivery';
+import { aquariumCa01, aquariumV09, petPrism } from '../../../data/project-delivery';
 import '../../../styles/aquarium-docs.css';
 
 const project = '/showcase/cyber-aquarium/';
@@ -87,6 +87,7 @@ const enclosure = diagrams + '05a-exploded.webp';
           <li>按图把斜片上沿朝观察者。屏幕朝上，对准亮区并从正面找鱼影。先试可拆底板，再比较重影。</li>
         </ol>
       </div>
+      <p><a href={petPrism.page}>分光盒裁切生成器 V{petPrism.version} 与折叠说明</a></p>
       <p><a href={aquariumV09.paper}>25.4 mm 七片盒 A4 纸样</a> · <a href={diagrams + 'pet-cutting-template-a4.pdf'}>三片试剪 A4 纸样</a></p>
     </section>
 
