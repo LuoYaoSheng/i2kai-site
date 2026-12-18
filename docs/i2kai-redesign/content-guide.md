@@ -4,6 +4,8 @@
 
 ## 分享外部视频
 
+官网的项目页优先提供版本说明、操作步骤、图纸和下载资料。制作视频先在外部平台发布，再通过原站链接或官方播放器关联项目。
+
 在 `src/content/videos/` 新建 Markdown。文件名形成新视频的 URL，发布后保留文件名与路径。可从 [Flutter LayoutBuilder 条目](../../src/content/videos/flutter-layoutbuilder.md)复制一份作为模板，再替换条目资料与正文。
 
 | 字段 | 填写方式 |
