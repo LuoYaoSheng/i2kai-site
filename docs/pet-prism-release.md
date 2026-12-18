@@ -8,3 +8,5 @@
 4. 视频和开源地址经过审核后分别补入稳定工具页现有入口。已公开的版本化 HTML 保留供旧链接使用。
 
 请在源仓库修复工具行为并生成新版本，由同步脚本更新官网制品。
+
+V0.3 的许可为 MIT，范围限鱼缸仓库的 `tools/pet-prism/`。公开源码目标为 GitHub `LuoYaoSheng/lys-cyber-aquarium`。通过匿名访问校验固定版本与 SHA-256 后，再更新 `sourceUrl`。两域发布使用同一份经审核的 Astro 构建产物，canonical 与 Sitemap 以 i2kai.com 为准。

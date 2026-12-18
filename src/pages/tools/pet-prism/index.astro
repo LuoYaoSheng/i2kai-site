@@ -36,6 +36,7 @@ import '../../../styles/aquarium-docs.css';
 
     <section class="case-section" id="source">
       <h2>源码与反馈</h2>
+      {petPrism.license && <p>裁切工具采用 {petPrism.license} 许可证。单文件 HTML 内含完整许可声明。</p>}
       {petPrism.sourceUrl
         ? <p><a href={petPrism.sourceUrl}>赛博鱼缸仓库内对应版本源码</a></p>
         : <p>工具源码由 LYS Cyber Aquarium 项目维护。公开仓库入口待审核。</p>}

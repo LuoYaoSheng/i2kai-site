@@ -1,9 +1,9 @@
 {
   "version": "0.3",
   "sourcePath": "tools/pet-prism/LYS_PET_分光盒裁切生成器_V0.3.html",
-  "sourceCommit": "c6328bd10dc8703702d5431512a2c38ec5930b22",
+  "sourceCommit": "9a5b2d9a6683fd8afac7672b48a3dba36119299b",
   "sourceStatus": "PINNED_COMMIT",
   "sourceUrl": null,
-  "license": null,
-  "sha256": "c34b022e99f3d7a4167dd1d173c05a677a9aac9dfb1e31cc08aa86a863512546"
+  "license": "MIT",
+  "sha256": "2d4d58a7e99f630c5a4dfc5b95f6717ab5fe8663b54675530836f836adb15cff"
 }
