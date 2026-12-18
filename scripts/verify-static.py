@@ -108,7 +108,7 @@ aquarium_root = f'/showcase/{aquarium["slug"]}/'
 aquarium_routes = {aquarium_root} | {
     f'{aquarium_root}hardware/{variant["id"]}/r1/' for variant in aquarium['variants']
 }
-aquarium_routes.update(f"{aquarium_root}{page}/" for page in ("materials", "pet", "flash"))
+aquarium_routes.update(f"{aquarium_root}{page}/" for page in ("materials", "pet", "flash", "v09"))
 expected_projects = old_project_routes | new_project_routes | aquarium_routes
 if project_routes != expected_projects:
     errors.append(f'unexpected project paths: {sorted(project_routes ^ expected_projects)}')
