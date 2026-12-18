@@ -1,54 +1,89 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/aquarium-docs.css';
+
 const project = '/showcase/cyber-aquarium/';
+const figures = '/projects/cyber-aquarium/v09/';
+const tool = 'https://espressif.github.io/esptool-js/';
+const serialDocs = 'https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/get-started/establish-serial-connection.html';
 const review = process.env.I2KAI_AQUARIUM_FLASH_REVIEW === '1';
 const assets = '/aquarium-flash-review/';
+const files = [
+  ['bootloader.bin', '0x0000', '引导程序'],
+  ['partition-table.bin', '0x8000', '分区表'],
+  ['app.bin', '0x10000', '应用镜像'],
+];
 ---
-<BaseLayout title="固件下载与网页烧录 · 赛博鱼缸" description="核对 CA-01 线束，了解固件包、USB 数据线、浏览器串口和烧录后的检查步骤。">
-  <article class="case-detail flash-guide">
-    <a class="back-link" href={project}>← 赛博鱼缸</a>
+<BaseLayout title="固件下载与网页烧录 · 赛博鱼缸" description="对照实物接线、ZIP 清单、烧录地址和 Espressif 网页工具界面，连接 CA-01 开发板、烧录并验证。">
+  <article class="case-detail aquarium-doc flash-guide">
+    <a class="back-link" href={project + 'v09/'}>← 赛博鱼缸复刻指南</a>
     <header class="page-intro">
       <h1>固件下载与网页烧录</h1>
-      <p>先对照板、屏幕和线束确认硬件版本。相同的 ESP32-C3 芯片也可能使用不同的引脚和 Flash 分区。</p>
+      <p>示例硬件为 CA-01 顺序线束、ESP32-C3 SuperMini（4 MiB）、1.44 英寸 ST7735 和可选 DFPlayer Mini。</p>
+      <nav class="text-links" aria-label="烧录目录">
+        <a href="#download">取得固件</a>
+        <a href="#connect">连接</a>
+        <a href="#web-flash">写入</a>
+        <a href="#validate">验收</a>
+        <a href="#troubleshooting">排查</a>
+      </nav>
     </header>
 
     <section class="case-section" id="download">
-      <h2>下载对应版本的 BIN 包</h2>
-      <p>本页以 CA-01 插卡音效版为例，硬件为 ESP32-C3 SuperMini（4 MiB）、1.44 英寸 ST7735 和 DFPlayer Mini。<a href={project + 'hardware/mp3-audio/r1/'}>对照该版本的接线</a>。</p>
+      <h2>1. 取得匹配的 ZIP</h2>
       {review ? <aside class="case-notice">
         <strong>本地候选 · c79cf3ceb704</strong>
-        <p>已校验构建产物和分区。仅用于对应样机的首次安装评估，实际烧录、冷启动和数据保留待核验。</p>
+        <p>已校验镜像和分区，待核验实际烧录、冷启动及数据保留。</p>
         <p class="text-links">
           <a href={assets + 'mp3-audio-c79cf3ceb704-REVIEW.zip'} download>下载 CA-01 固件 ZIP</a>
           <a href={assets + 'SHA256SUMS.txt'}>查看 ZIP 的 SHA-256</a>
         </p>
       </aside> : <aside class="case-notice">
-        <strong>固件下载待开放</strong>
-        <p>目前可查看对应接线和烧录步骤。候选镜像的实机复测及公开许可待确认。</p>
+        <strong>CA-01 的公开 BIN 包待开放</strong>
+        <p>已有对应 ZIP 可以按下文继续。拿到包前先核对板型和线束。<a href={project + 'hardware/mp3-audio/r1/'}>查看插卡音效版接线</a>。</p>
       </aside>}
-      <p>解压 ZIP 后，先读 <code>flash-manifest.json</code>，核对版本、芯片、Flash 容量和每个文件的地址。完整安装需要引导程序、分区表和应用三个文件。TF 音源包按版本说明复制到卡中。</p>
-      <details>
-        <summary>查看本例的完整安装地址</summary>
-        <table>
-          <thead><tr><th scope="col">镜像</th><th scope="col">Flash 地址</th></tr></thead>
-          <tbody>
-            <tr><td><code>bootloader.bin</code></td><td><code>0x0000</code></td></tr>
-            <tr><td><code>partition-table.bin</code></td><td><code>0x8000</code></td></tr>
-            <tr><td><code>app.bin</code></td><td><code>0x10000</code></td></tr>
-          </tbody>
-        </table>
-        <p>地址只对应这个 CA-01 候选。旧设备升级前先备份数据，按对应版本的升级说明操作。T2c 系列用各自的分区布局。</p>
-      </details>
+      <ol class="doc-steps">
+        <li>下载后比对发布页的 SHA-256，再把整个 ZIP 解压到同一目录。macOS 可用 <code>shasum -a 256 文件名.zip</code>，Windows PowerShell 可用 <code>Get-FileHash 文件名.zip -Algorithm SHA256</code>。</li>
+        <li>打开 <code>flash-manifest.json</code>，核对芯片、Flash 容量与 <code>images</code> 中的文件及偏移。完整安装应有下表三个镜像。</li>
+        <li>已有设备需要保留存档时，先导出备份并使用该版本的升级流程。完整安装会覆盖表中的地址范围。</li>
+      </ol>
+      <table class="doc-table">
+        <thead><tr><th scope="col">CA-01 镜像</th><th scope="col">Flash 地址</th><th scope="col">用途</th></tr></thead>
+        <tbody>{files.map(([name, address, purpose]) =>
+          <tr><th scope="row"><code>{name}</code></th><td><code>{address}</code></td><td>{purpose}</td></tr>
+        )}</tbody>
+      </table>
+      <p>以上地址只适用于这个 CA-01 示例。MAX98357A、R1B 及 T2c 分别用各自的包与地址表。</p>
+    </section>
+
+    <section class="case-section" id="connect">
+      <h2>2. 打开网页工具并连接串口</h2>
+      <div class="doc-grid">
+        <figure class="doc-figure">
+          <a href={figures + 'esptool-connect.webp'}><img src={figures + 'esptool-connect.webp'} alt="ESP Tool 的 Program 区内有 Baudrate 选择器和蓝色 Connect 按钮" width="750" height="268" loading="lazy" decoding="async" /></a>
+          <figcaption>点 Program 区的 Connect。<a href={tool}>界面来源 · Espressif ESP Tool</a></figcaption>
+        </figure>
+        <ol class="doc-steps">
+          <li>用桌面 Chrome 或 Edge 打开 <a href={tool}>ESP Tool</a>，USB 数据线接开发板，先关掉占用串口的监视器。</li>
+          <li>在 Program 区点 <strong>Connect</strong>，选拔插开发板时出现或消失的串口。连接后核对工具识别的芯片为 ESP32-C3。</li>
+          <li>连接不上时，按住板上的 BOOT，短按一次 RESET 后松开 BOOT，再点 Connect。先按实际开发板丝印辨认按键。</li>
+        </ol>
+      </div>
     </section>
 
     <section class="case-section" id="web-flash">
-      <h2>在浏览器里烧录</h2>
-      <ol>
-        <li>用桌面 Chrome 或 Edge 打开本页。把板子用 USB 数据线连接电脑，关掉占用串口的监视器和烧录工具。</li>
-        <li>点击对应版本的「连接并安装」，在浏览器的设备选择框中选开发板对应的串口。可以拔插一次，确认哪一个端口是它。</li>
-        <li>再次核对板型和镜像版本，按照提示安装。首次安装会写入该版本的引导程序、分区表和应用。需要保留的资料先备份。擦除全部数据只用于明确需要清空的板。</li>
-        <li>等待写入完成，再按 RESET 或重新插拔 USB。核对裸屏出现鱼群；有体感和音频时，再查轻敲、摇晃和声音。</li>
-      </ol>
+      <h2>3. 添加 BIN 并写入</h2>
+      <div class="doc-grid">
+        <figure class="doc-figure">
+          <a href={figures + 'esptool-file-rows.svg'}><img src={figures + 'esptool-file-rows.svg'} alt="三行地址对应 bootloader、partition-table 和 app，Erase all 保持未勾选" width="704" height="330" loading="lazy" decoding="async" /></a>
+          <figcaption>CA-01 完整安装填写示意。地址由实际 ZIP 清单确认。</figcaption>
+        </figure>
+        <ol class="doc-steps">
+          <li>用 <strong>Add File</strong> 给每个 BIN 添加一行，左栏填 Flash Address，右栏选对应文件。文件名和地址逐行对照上表。</li>
+          <li>Flash Mode 与 Flash Frequency 沿用镜像设置。若工具读出的 Flash 容量与包不一致，先查板型。保持 <strong>Erase all</strong> 未勾选。</li>
+          <li>确认后点 <strong>Program</strong>。在终端窗口等三个镜像均写入并显示校验通过，再断开网页串口。</li>
+        </ol>
+      </div>
       {review && <div class="install">
         <script is:inline type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js"></script>
         <esp-web-install-button manifest={assets + 'web-manifest.json'}>
@@ -57,24 +92,32 @@ const assets = '/aquarium-flash-review/';
           <p slot="not-allowed">请从 HTTPS 或本机 localhost 打开。</p>
         </esp-web-install-button>
       </div>}
-      <p>已拿到对应的完整安装包时，也可使用 <a href="https://espressif.github.io/esptool-js/">Espressif 网页烧录工具</a>，在连接后逐项添加 BIN，填入该包清单列出的地址，再执行 Program。</p>
-      <details>
-        <summary>找不到端口或写完后屏幕没亮</summary>
-        <ul>
-          <li>换确认可传数据的 USB 线，排除占用。需手动进下载模式时，在 SuperMini 上按住 BOOT，短按 RESET，再松开 BOOT 后重连。</li>
-          <li>写完若仍停在下载模式，不按 BOOT，点一下 RESET 或重新插拔。能运行但没有画面时，先核对屏幕型号和该版本的接线表。</li>
-          <li>连续失败先保留错误信息和原备份，确认板型再试。</li>
-        </ul>
-        <p><a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/get-started/establish-serial-connection.html">Espressif 的 ESP32-C3 串口连接说明</a></p>
-      </details>
+    </section>
+
+    <section class="case-section" id="validate">
+      <h2>4. 重启并核对效果</h2>
+      <ol class="doc-steps">
+        <li>松开 BOOT 后按 RESET，先看裸屏能否出现鱼群，检查颜色、方向和有没有缺画面。</li>
+        <li>完全拔掉 USB 再接回，重复看屏幕能否独立启动。装了三轴时查轻敲与摇晃，装了 DFPlayer 时核对 TF 卡根目录的 <code>MP3</code> 文件夹，再听水声和溅水声。</li>
+      </ol>
+    </section>
+
+    <section class="case-section" id="troubleshooting">
+      <h2>常见问题</h2>
+      <table class="doc-table">
+        <thead><tr><th scope="col">现象</th><th scope="col">处理</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">没有串口</th><td>换可传数据的 USB 线，直连电脑，关闭监视器。比较拔插前后的端口列表。</td></tr>
+          <tr><th scope="row">连接或写入中断</th><td>重进下载模式，连接波特率改用 115200，再核对芯片、包和地址。</td></tr>
+          <tr><th scope="row">写入后屏不亮</th><td>松开 BOOT 后重新上电。先查 USB、电源和排针顺序，再查镜像是否匹配该线束。</td></tr>
+        </tbody>
+      </table>
+      <p><a href={serialDocs}>Espressif 的 ESP32-C3 串口与下载模式说明</a></p>
     </section>
   </article>
 </BaseLayout>
 <style>
-  .flash-guide li{margin:.48rem 0}
-  .flash-guide table{border-collapse:collapse;margin:.6rem 0}
-  .flash-guide th,.flash-guide td{text-align:left;padding:.35rem .9rem .35rem 0;border-bottom:1px solid #c8dbd7}
-  .flash-guide details summary{cursor:pointer}
+  .flash-guide code { overflow-wrap: anywhere; }
   .install button{font:inherit;color:white;background:#13665a;border:1px solid #13665a;border-radius:.38rem;padding:.55rem .78rem;cursor:pointer}
   esp-web-install-button:not(:defined){display:none}
 </style>

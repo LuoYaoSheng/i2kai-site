@@ -1,58 +1,140 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { aquariumV09 } from '../../../data/project-delivery';
+import '../../../styles/aquarium-docs.css';
 
 const project = '/showcase/cyber-aquarium/';
 const diagrams = '/projects/cyber-aquarium/v08/';
+const figures = '/projects/cyber-aquarium/v09/';
+const harness = figures + 'ca01-lcd-harness.svg';
+const enclosure = diagrams + '05a-exploded.webp';
 ---
-<BaseLayout title="赛博鱼缸复刻指南 · V09" description="按硬件版本准备元器件、接线、裁切 PET、装配和烧录。提供 A4 纸样、用料表、成本和装配图。">
-  <article class="case-detail">
+<BaseLayout title="赛博鱼缸复刻指南 · V09" description="图文复刻指南。核对硬件版本，按图接线，打印并裁切 PET 纸样，测试悬浮成像，按对应版本装配和烧录。">
+  <article class="case-detail aquarium-doc">
     <a class="back-link" href={project}>← 赛博鱼缸</a>
     <header class="page-intro">
       <h1>赛博鱼缸复刻指南</h1>
-      <p>V09 · 适用于 ESP32-C3 SuperMini 和 1.44 英寸 ST7735 飞线样机。</p>
+      <p>V09 · 从 CA-01 基础飞线版开始。先让裸屏显示，再把屏朝上放，用棱镜或 PET 看鱼影。</p>
       <nav class="text-links" aria-label="指南目录">
-        <a href="#hardware">硬件准备</a>
-        <a href="#wiring">接线</a>
-        <a href="#pet">PET 裁切</a>
-        <a href="#assembly">装配</a>
+        <a href="#hardware">备料</a>
+        <a href="#wiring">接线与检查</a>
+        <a href="#pet">裁切与成像</a>
+        <a href="#assembly">装壳</a>
         <a href="#firmware">固件与烧录</a>
+        <a href="#troubleshooting">排查</a>
       </nav>
     </header>
 
     <section class="case-section" id="hardware">
-      <h2>1. 硬件准备</h2>
-      <p>基础版需要 ESP32-C3 SuperMini、128 × 128 ST7735 屏、七根杜邦线、USB 数据线，以及玻璃分光棱镜或透明 PET。三轴体感、插卡音效和外壳按需要选配。</p>
-      <p><a href={project + 'materials/'}>查看各阶段元器件表和单台成本</a></p>
+      <h2>1. 核对硬件并备料</h2>
+      <div class="doc-grid">
+        <div>
+          <table class="doc-table">
+            <thead><tr><th scope="col">用料</th><th scope="col">数量与规格</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">主控</th><td>ESP32-C3 SuperMini × 1，4 MiB Flash</td></tr>
+              <tr><th scope="row">屏幕</th><td>1.44 英寸 ST7735 × 1，128 × 128，8 针</td></tr>
+              <tr><th scope="row">连接</th><td>短线 × 7，USB-C 数据线 × 1。裸板已焊公排针时用配套母头。</td></tr>
+              <tr><th scope="row">分光件</th><td>25.4 mm 玻璃分光棱镜 × 1，或 0.5 mm 透明 PET 加透明胶带。</td></tr>
+            </tbody>
+          </table>
+          <p>成品棱镜版已知用料约 ¥39.96，USB 数据线自备。PET 版用片材和胶带替换整颗棱镜。体感、音效、主题键和打印外壳可后加。</p>
+          <p><a href={project + 'materials/'}>查看各方案的元器件图与成本明细</a></p>
+        </div>
+        <figure class="doc-figure">
+          <a href="/projects/cyber-aquarium/ca01-optical-bench-2026-12-11.jpg"><img src="/projects/cyber-aquarium/ca01-optical-bench-2026-12-11.jpg" alt="小屏幕平放在台架上，分光棱镜放在屏幕上方" decoding="async" /></a>
+          <figcaption>基础光学台架的早期实拍，用于辨认摆放方式。接线按下方顺序线束。</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="case-section" id="wiring">
-      <h2>2. 接线</h2>
-      <p>断电后按对应版本的线束图接线。基础版先只接屏，通电后检查屏幕方向和画面，再加传感器或音效模块。</p>
-      <p><a href={project + 'hardware/basic/r1/'}>基础版接线与验收</a> · <a href={diagrams + 'wiring.csv'}>下载接线表 CSV</a></p>
+      <h2>2. 接七根线，先验裸屏</h2>
+      <figure class="doc-figure">
+        <a href={harness}><img src={harness} alt="GND 接地，VCC 接 USB 的 5V，SCL、SDA、RES、DC、CS 对应 GPIO5、6、7、10、20，BLK 悬空" width="720" height="434" loading="lazy" decoding="async" /></a>
+        <figcaption>按端点丝印配对。此表对应 2026-12-15 起的 CA-01 顺序线束。</figcaption>
+      </figure>
+      <details>
+        <summary>接线表文字版</summary>
+        <table class="doc-table">
+          <thead><tr><th scope="col">ST7735 屏幕丝印</th><th scope="col">SuperMini</th></tr></thead>
+          <tbody>
+            {[
+              ['1 · GND', 'GND'], ['2 · VCC', 'USB 5V'], ['3 · SCL', 'GPIO5'], ['4 · SDA', 'GPIO6'],
+              ['5 · RES', 'GPIO7'], ['6 · DC', 'GPIO10'], ['7 · CS', 'GPIO20'], ['8 · BLK', '悬空'],
+            ].map(([display, controller]) => <tr><th scope="row">{display}</th><td>{controller}</td></tr>)}
+          </tbody>
+        </table>
+      </details>
+      <ol class="doc-steps">
+        <li>拔掉 USB，核对屏幕排针顺序为 GND、VCC、SCL、SDA、RES、DC、CS、BLK。丝印或供电规格与图不同，先查实际屏板规格。</li>
+        <li>按图接线。这款屏模块的 VCC 接同源 USB 5V，GPIO 逻辑是 3.3 V，BLK 悬空。5V 只接屏模块 VCC，屏和主控共地。</li>
+        <li>已有同线束固件时，接 USB，看裸屏是否出现完整鱼群且方向正确。空板先按<a href={project + 'flash/'}>烧录步骤</a>确认有匹配的固件包。</li>
+      </ol>
+      <p><a href={project + 'hardware/basic/r1/'}>基础版版本说明</a> · <a href={diagrams + 'wiring.csv'}>接线表 CSV</a></p>
     </section>
 
     <section class="case-section" id="pet">
-      <h2>3. 裁切 PET</h2>
-      <ol>
-        <li>量取屏幕有效显示区域的宽度和前后深度，填入 <a href={project + 'pet/'}>PET 裁切计算器</a>。已有目标外尺寸时，可切换为按成品外尺寸计算。</li>
-        <li>用 0.5 mm PET 裁切顶底板、左右板、前后板和一块 45° 分光片。按实际大小打印，先量 50 mm 校准线。</li>
-        <li>先固定左右板和分光片，再贴前后板，最后装顶底板。底板可先用胶带活动固定，便于检查重影。</li>
-      </ol>
-      <p><a href={aquariumV09.paper}>下载 25.4 mm 七片盒 A4 纸样</a> · <a href={diagrams + 'pet-cutting-template-a4.pdf'}>下载三片试剪 A4 纸样</a></p>
-      <p>七片盒的尺寸按几何计算，亮度和重影待试剪复测。</p>
+      <h2>3. 裁切 PET 并检查鱼影</h2>
+      <div class="doc-grid">
+        <figure class="doc-figure">
+          <a href={figures + 'pet-visible-area.svg'}><img src={figures + 'pet-visible-area.svg'} alt="量亮区横宽与前后深，屏幕边框和电路板在测量范围之外" width="680" height="316" loading="lazy" decoding="async" /></a>
+          <figcaption>以观察者一侧为前，尺子量屏幕可见亮区。</figcaption>
+        </figure>
+        <ol class="doc-steps">
+          <li>把实量宽、深填入 <a href={project + 'pet/'}>PET 裁切计算器</a>。复刻现有棱镜外形时直接套用 25.4 mm。</li>
+          <li>以实际大小打印。实量校准线为 50 mm 后，再把纸样贴在保护膜上划线，剪出七片并先用胶带试装。</li>
+          <li>按图把斜片上沿朝观察者。屏幕朝上，对准亮区并从正面找鱼影。先试可拆底板，再比较重影。</li>
+        </ol>
+      </div>
+      <p><a href={aquariumV09.paper}>25.4 mm 七片盒 A4 纸样</a> · <a href={diagrams + 'pet-cutting-template-a4.pdf'}>三片试剪 A4 纸样</a></p>
     </section>
 
     <section class="case-section" id="assembly">
-      <h2>4. 装配</h2>
-      <p>先在台架上让屏幕朝上，把分光件对准亮区，从正面看鱼影。使用外壳时，按同一版的爆炸图挑选上下壳，确认主控位置和 USB 插拔空间。</p>
-      <p><a href={diagrams + 'build-atlas.pdf'}>下载分阶段图册 PDF</a>，内含无音频壳和插卡音频壳的爆炸图及组装图。两套外壳待实物试装，R1B 主板尚未下单。</p>
+      <h2>4. 选择对应外壳并试装</h2>
+      <div class="doc-grid">
+        <figure class="doc-figure">
+          <a href={enclosure}><img src={enclosure} alt="无音频外壳的 CAD 爆炸图，示出棱镜、上壳、屏幕、主控和下壳" loading="lazy" decoding="async" /></a>
+          <figcaption>无音频版 CAD 爆炸图。点图查看零件标注。</figcaption>
+        </figure>
+        <div>
+          <ol class="doc-steps">
+            <li>按已装硬件选无音频版或插卡音频版。用同套上壳和下壳，试装前检查实际插头尺寸。</li>
+            <li>下壳先试放带线主控，USB 对准开口。确认压边螺丝能独立固定、批头能到位、USB 插拔时板不抬起。</li>
+            <li>放屏并顺线，试合盖后检查夹线、屏幕偏位和按键回弹。光学件最后放，检查从正面看鱼影。</li>
+          </ol>
+          <p><a href={diagrams + '05a-assembly.webp'}>无音频版组装图</a> · <a href={diagrams + '05b-exploded.webp'}>插卡音频版爆炸图</a> · <a href={diagrams + '05b-assembly.webp'}>插卡音频版组装图</a></p>
+          <p>两套外壳仍待整机试装。七片盒待光学实测。R1B 未下单，其图纸用于设计预览。</p>
+        </div>
+      </div>
     </section>
 
     <section class="case-section" id="firmware">
-      <h2>5. 固件与烧录</h2>
-      <p>已有匹配固件时，先核对板型、Flash 容量和 BIN 地址，再连接串口写入并重启。基础版先检查屏幕是否出现鱼群，选装体感和音效后再逐项验证。</p>
-      <p><a href={project + 'flash/'}>查看网页烧录步骤与常见问题</a>。公开固件包待实机复测与许可确认。</p>
+      <h2>5. 核对固件包并烧录</h2>
+      <div class="doc-grid">
+        <figure class="doc-figure">
+          <a href={figures + 'esptool-connect.webp'}><img src={figures + 'esptool-connect.webp'} alt="Espressif ESP Tool 的 Program 区和 Connect 按钮" width="750" height="268" loading="lazy" decoding="async" /></a>
+          <figcaption>Espressif 网页工具的连接入口。</figcaption>
+        </figure>
+        <div>
+          <p>解压匹配硬件的 ZIP，先核对芯片、Flash 容量、镜像名和目标地址。按图文教程连接、逐项加 BIN、写入并重启。</p>
+          <p><a href={project + 'flash/'}>查看烧录图文与地址表</a>。公开 BIN 包待实机复测与许可确认，空板暂无法从官网直接安装。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="troubleshooting">
+      <h2>6. 常见问题</h2>
+      <table class="doc-table">
+        <thead><tr><th scope="col">现象</th><th scope="col">先查什么</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">屏幕全黑</th><td>关电查 VCC/GND 和 BLK；确认 BOOT 已松开。再核对旧线束与新版镜像是否混用。</td></tr>
+          <tr><th scope="row">屏亮但没有鱼</th><td>确认程序已运行，从屏端逐根查 SCL、SDA、RES、DC、CS，避免把 SCL/SDA 当成另一路 I²C。</td></tr>
+          <tr><th scope="row">裸屏正常，鱼影发虚</th><td>先检查反射片是否翘曲、角度是否约 45°、是否偏离亮区。取下可拆底板对比重影。</td></tr>
+          <tr><th scope="row">串口列表没有板</th><td>换能传数据的 USB 线，关闭串口工具，观察哪一个端口随拔插出现，再按烧录页步骤进入下载模式。</td></tr>
+        </tbody>
+      </table>
+      <p><a href={diagrams + 'build-atlas.pdf'}>下载分阶段图册 PDF</a> · <a href={diagrams + 'build-reference.zip'}>下载高清图与表格 ZIP</a></p>
     </section>
   </article>
 </BaseLayout>

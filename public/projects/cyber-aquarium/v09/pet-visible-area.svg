@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 316" role="img" aria-labelledby="title desc">
+  <title id="title">测量屏幕有效显示区域</title>
+  <desc id="desc">在发亮的矩形内测横向宽和前后深，排除屏幕边框和电路板。上方为后，下方为观察者一侧。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#12685f"/></marker></defs>
+  <rect width="680" height="316" rx="15" fill="#edf5f5"/>
+  <rect x="175" y="30" width="330" height="244" rx="15" fill="#c7dbdc" stroke="#749a9b" stroke-width="2"/>
+  <rect x="215" y="60" width="250" height="158" rx="5" fill="#112f43"/>
+  <rect x="229" y="72" width="222" height="134" fill="#d4f1eb" stroke="#6eb3a9"/>
+  <g stroke="#12685f" fill="none" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M234 157h212"/>
+    <path d="M385 77v124"/>
+  </g>
+  <g fill="#163440" font-family="system-ui, sans-serif" font-size="20">
+    <text x="34" y="51">屏幕边框</text><path d="M122 47h87" stroke="#59767d" fill="none"/>
+    <text x="44" y="113">发亮区域</text><path d="M133 108h91" stroke="#59767d" fill="none"/>
+    <text x="309" y="135" text-anchor="middle">横向宽</text>
+    <text x="522" y="147">前后深</text><path d="M407 141h106" stroke="#59767d" fill="none"/>
+    <text x="340" y="300" text-anchor="middle">观察侧</text>
+  </g>
+  <g fill="#67878d"><circle cx="248" cy="247" r="5"/><circle cx="274" cy="247" r="5"/><circle cx="300" cy="247" r="5"/><circle cx="326" cy="247" r="5"/><circle cx="352" cy="247" r="5"/><circle cx="378" cy="247" r="5"/><circle cx="404" cy="247" r="5"/><circle cx="430" cy="247" r="5"/></g>
+</svg>

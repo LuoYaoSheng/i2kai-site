@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 330" role="img" aria-labelledby="title desc">
+  <title id="title">ESP Tool 添加 BIN 的示意</title>
+  <desc id="desc">Flash Address 三行分别填写 0x0000、0x8000、0x10000，对应选择 bootloader.bin、partition-table.bin、app.bin。Erase all 保持空白，核对后点击 Program。</desc>
+  <rect width="704" height="330" rx="16" fill="#edf5f5"/>
+  <rect x="24" y="23" width="656" height="284" rx="9" fill="#fff" stroke="#aec8c8"/>
+  <path d="M44 75h616 M44 119h616 M44 163h616 M44 207h616" fill="none" stroke="#cadbdb"/>
+  <g font-family="system-ui, sans-serif" fill="#183845">
+    <g font-size="22" font-weight="700"><text x="55" y="63">Flash Address</text><text x="287" y="63">File</text></g>
+    <g font-family="ui-monospace, monospace" font-size="21">
+      <text x="55" y="104">0x0000</text><text x="287" y="104">bootloader.bin</text>
+      <text x="55" y="148">0x8000</text><text x="287" y="148">partition-table.bin</text>
+      <text x="55" y="192">0x10000</text><text x="287" y="192">app.bin</text>
+    </g>
+    <rect x="55" y="229" width="100" height="40" rx="5" fill="#daf2ed" stroke="#85b4ad"/>
+    <text x="105" y="255" text-anchor="middle" font-size="19">Add File</text>
+    <rect x="462" y="239" width="16" height="16" rx="1" fill="none" stroke="#466b76" stroke-width="2"/>
+    <text x="489" y="254" font-size="19">Erase all</text>
+    <text x="641" y="286" text-anchor="end" fill="#12685f" font-weight="700" font-size="20">核对后点 Program</text>
+  </g>
+</svg>

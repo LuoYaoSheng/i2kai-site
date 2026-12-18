@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" role="img" aria-labelledby="title desc">
+  <title id="title">CA-01 顺序线束</title>
+  <desc id="desc">ESP32-C3 SuperMini 通过七根线接 ST7735。GND 至 GND，USB 5V 至 VCC，GPIO5 至 SCL，GPIO6 至 SDA，GPIO7 至 RES，GPIO10 至 DC，GPIO20 至 CS。BLK 悬空。</desc>
+  <rect width="720" height="434" rx="16" fill="#eef5f5"/>
+  <rect x="20" y="20" width="210" height="389" rx="10" fill="#fff" stroke="#b4cbcb"/>
+  <rect x="490" y="20" width="210" height="389" rx="10" fill="#fff" stroke="#b4cbcb"/>
+  <g fill="#163440" font-family="system-ui, sans-serif">
+    <g font-size="22" font-weight="700">
+      <text x="125" y="53" text-anchor="middle">ESP32-C3 SuperMini</text>
+      <text x="595" y="53" text-anchor="middle">ST7735 · 8 针</text>
+    </g>
+    <g font-size="20">
+      <g text-anchor="end">
+        <text x="206" y="107">GND</text><text x="206" y="147">USB 5V</text>
+        <text x="206" y="187">GPIO5</text><text x="206" y="227">GPIO6</text>
+        <text x="206" y="267">GPIO7</text><text x="206" y="307">GPIO10</text>
+        <text x="206" y="347">GPIO20</text>
+      </g>
+      <text x="514" y="107">1 · GND</text><text x="514" y="147">2 · VCC</text>
+      <text x="514" y="187">3 · SCL</text><text x="514" y="227">4 · SDA</text>
+      <text x="514" y="267">5 · RES</text><text x="514" y="307">6 · DC</text>
+      <text x="514" y="347">7 · CS</text><text x="514" y="387">8 · BLK</text>
+      <text x="357" y="387" text-anchor="middle" fill="#435e68">悬空</text>
+    </g>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="5">
+    <path d="M230 100h260" stroke="#435e68"/>
+    <path d="M230 140h260" stroke="#b44830"/>
+    <path d="M230 180h260 M230 220h260 M230 260h260 M230 300h260 M230 340h260" stroke="#267b75"/>
+    <path d="M401 380h89" stroke="#6c8188" stroke-dasharray="8 8"/>
+  </g>
+</svg>

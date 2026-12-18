@@ -1,0 +1,57 @@
+.aquarium-doc .doc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+
+.aquarium-doc .doc-figure {
+  margin: 1rem 0;
+}
+
+.aquarium-doc .doc-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line, #ccd7dd);
+  border-radius: .5rem;
+}
+
+.aquarium-doc .doc-figure a {
+  display: block;
+}
+
+.aquarium-doc .doc-figure figcaption {
+  margin-block-start: .45rem;
+}
+
+.aquarium-doc .doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1rem;
+}
+
+.aquarium-doc .doc-table :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+  padding: .48rem .65rem .48rem 0;
+  border-bottom: 1px solid var(--line, #ccd7dd);
+}
+
+.aquarium-doc .doc-table th[scope="row"] {
+  font-weight: 600;
+}
+
+.aquarium-doc .doc-steps > li {
+  margin-block: .65rem;
+}
+
+.aquarium-doc .doc-steps :is(ul, ol) {
+  margin-block: .4rem;
+}
+
+@media (max-width: 700px) {
+  .aquarium-doc .doc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

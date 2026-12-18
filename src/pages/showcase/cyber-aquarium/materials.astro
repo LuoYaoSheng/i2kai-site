@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { aquariumV09 } from '../../../data/project-delivery';
+import '../../../styles/aquarium-docs.css';
 const files = '/projects/cyber-aquarium/v08/';
 const downloads = [
   ['分阶段图册 PDF', 'build-atlas.pdf'],
@@ -14,7 +15,7 @@ const downloads = [
 ];
 ---
 <BaseLayout title="赛博鱼缸 · 接线、装配与成本" description="按硬件选方案，查看接线、元器件与装配图，用已购零件的分摊价估算单台用料。">
-  <article class="case-detail aquarium-build">
+  <article class="case-detail aquarium-build aquarium-doc">
     <a class="back-link" href="/showcase/cyber-aquarium/">← 赛博鱼缸</a>
     <header class="page-intro">
       <h1>接线、装配与成本</h1>
@@ -38,7 +39,18 @@ const downloads = [
         </div>
       </div>
       <p>金额按订单实付与单台用量分摊，含订单中列出的运费。以基础飞线版为例，7 根线分摊后约 ¥39.96，USB 数据线自备。</p>
-      <nav id="imgs" aria-label="当前方案的高清图" class="text-links"></nav>
+    </section>
+    <section class="case-section">
+      <h2 id="diagram-heading">基础飞线图册</h2>
+      <p>上方切换方案可查看对应的接线、元器件和基准成本。成本图记录默认配置，实际选件金额看上方计算器。</p>
+      <div id="imgs" class="doc-grid" aria-labelledby="diagram-heading">
+        {[['wiring', '接线图'], ['parts', '元器件表'], ['cost', '成本图']].map(([type, title]) =>
+          <figure class="doc-figure">
+            <a href={files + '01-' + type + '.webp'}><img src={files + '01-' + type + '.webp'} alt={'基础飞线 · ' + title} loading="lazy" decoding="async" /></a>
+            <figcaption>{title} · 点图查看原尺寸</figcaption>
+          </figure>
+        )}
+      </div>
     </section>
     <section class="case-section">
       <h2>自剪透明片</h2>
@@ -61,7 +73,10 @@ const label={'pet':'透明片及胶带分摊','press':'常开键','amp':'MAX9835
 let key='01',prices={},flags={};
 function draw(){
  $('nav').innerHTML=Object.entries(plans).map(([k,t])=>'<button data-id="'+k+'" class="'+(key===k?'on':'')+'">'+k+' '+t[0]+'</button>').join('');
- for(let b of $('nav').children)b.onclick=()=>{key=b.dataset.id;flags={};draw()};
+ for(let b of $('nav').children){
+   b.setAttribute('aria-pressed',String(b.dataset.id===key));
+   b.onclick=()=>{key=b.dataset.id;flags={};draw();$('nav').querySelector('[aria-pressed="true"]').focus()};
+ }
  let opt=[];
  if(['03','04'].includes(key))opt.push(['imu','保留三轴体感',true],['press','保留换主题按键',true]);
  if(key==='03')opt.push(['kit','换成 MP3 套装',false]);
@@ -72,12 +87,27 @@ function draw(){
 
  const guideLabels={parts:'元器件表',wiring:'接线图',cost:'成本图',exploded:'爆炸图',assembly:'组装图'};
  const guideFiles=['wiring','parts','cost',...(key.startsWith('05')?['exploded','assembly']:[])];
- $('imgs').replaceChildren(...guideFiles.map(type=>{
-   const link=document.createElement('a');
-   link.href='/projects/cyber-aquarium/v08/'+key.toLowerCase()+'-'+type+'.webp';
-   link.textContent=guideLabels[type];
-   return link;
- }));
+ if ($('imgs').dataset.plan !== key) {
+   const name=plans[key][0];
+   $('diagram-heading').textContent=name+'图册';
+   $('imgs').dataset.plan=key;
+   $('imgs').replaceChildren(...guideFiles.map(type=>{
+     const figure=document.createElement('figure');
+     figure.className='doc-figure';
+     const link=document.createElement('a');
+     link.href='/projects/cyber-aquarium/v08/'+key.toLowerCase()+'-'+type+'.webp';
+     const img=document.createElement('img');
+     img.src=link.href;
+     img.alt=name+' · '+guideLabels[type];
+     img.loading='lazy';
+     img.decoding='async';
+     link.append(img);
+     const caption=document.createElement('figcaption');
+     caption.textContent=guideLabels[type]+' · 点图查看原尺寸';
+     figure.append(link,caption);
+     return figure;
+   }));
+ }
  let q={...plans[key][1]},extra=[];
  if(key==='01B')extra.push('pet');
  if(key==='06')extra.push('board','access');
@@ -113,7 +143,8 @@ draw();
   </script>
 </BaseLayout>
 <style>
-  #nav,#imgs {display:flex;flex-wrap:wrap;gap:.45rem;margin-block:1rem}
+  #nav {display:flex;flex-wrap:wrap;gap:.45rem;margin-block:1rem}
+  #imgs {grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
   button {border:1px solid #7895a8;border-radius:6px;background:#f1f6f9;color:#143546;padding:.36rem .65rem;font:inherit;cursor:pointer}
   button.on {background:#126658;border-color:#126658;color:white}
   .calculator {display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-block:1rem}
