@@ -108,7 +108,7 @@ aquarium_root = f'/showcase/{aquarium["slug"]}/'
 aquarium_routes = {aquarium_root} | {
     f'{aquarium_root}hardware/{variant["id"]}/r1/' for variant in aquarium['variants']
 }
-expected_projects = old_project_routes | new_project_routes | aquarium_routes
+expected_projects = old_project_routes | new_project_routes | aquarium_routes | {f"{aquarium_root}materials/"}
 if project_routes != expected_projects:
     errors.append(f'unexpected project paths: {sorted(project_routes ^ expected_projects)}')
 for name, digest in baseline['assets'].items():

@@ -86,6 +86,11 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
 
         {delivery && <section class="case-section" id="project-hardware">
           <h2>硬件版本与复刻资料</h2>
+          {project.slug === 'cyber-aquarium' && <p class="text-links">
+            <a href="/showcase/cyber-aquarium/materials/">接线、装配与成本计算 →</a>
+            <a href="/projects/cyber-aquarium/v08/build-atlas.pdf">分阶段图册 PDF</a>
+          </p>}
+
           <dl class="case-facts hardware-versions">
             {delivery.variants.map((variant) => <div>
               <dt><a href={hardwareGuidePath(delivery.slug, variant.id)}>{variant.title} →</a></dt>
