@@ -13,6 +13,11 @@ const metadata: Record<string, { types: ProjectType[]; stage: Stage; license?: s
     releaseUrl: 'https://github.com/LuoYaoSheng/open-iot-platform/releases/tag/v0.3.0',
     download: 'https://github.com/LuoYaoSheng/open-iot-platform/releases/download/v0.3.0/open-iot-platform-v0.3.0.zip',
   },
+  'bear-c3': {
+    types: ['Hardware', 'DIY', 'Experiments'], stage: 'Prototype', release: 'R13d',
+    releaseUrl: 'https://github.com/LuoYaoSheng/lys-bear-c3/releases/tag/R13d',
+    download: 'https://github.com/LuoYaoSheng/lys-bear-c3/releases/tag/R13d#assets',
+  },
   'cyber-aquarium': { types: ['Hardware', 'DIY', 'Experiments'], stage: 'Prototype' },
   'queue-caller': { types: ['Hardware', 'DIY'], stage: 'Prototype' },
   'esp32-c3-weather-station': { types: ['IoT', 'Hardware', 'DIY', 'Experiments'], stage: 'Prototype' },

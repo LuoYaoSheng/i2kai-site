@@ -21,6 +21,14 @@ export const series = [
 ];
 
 export const projectDetails = {
+  'bear-c3': {
+    status: 'prototype', statusLabel: '样机已试装',
+    openResources: {
+      state: 'published', url: 'https://github.com/LuoYaoSheng/lys-bear-c3',
+      license: 'CC BY 4.0（模型与资料） / MIT（建模脚本）',
+      note: '公开 R13d 外壳、打印工程和装配资料。语音板及固件来自第三方。',
+    },
+  },
   'cyber-aquarium': {
     status: 'prototype', statusLabel: '分版本验证',
     imageNote: '2026 年 12 月 11 日 CA-01 光学台架实拍 · 早期屏幕测试画面',

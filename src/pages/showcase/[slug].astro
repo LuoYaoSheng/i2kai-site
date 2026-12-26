@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BearGuide from '../../components/BearGuide.astro';
 import { canPurchase, series } from '../../data/maker.mjs';
 import { articlePath, articles, isShare, linkedProjects, videoPath, videos } from '../../data/content';
 import { aquariumCa01, aquariumV09, getProjectDelivery, hardwareGuidePath, petPrism } from '../../data/project-delivery';
@@ -43,6 +44,10 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
       <p>{project.summary}</p>
       <p class="entry-meta">{project.type} · {project.role}</p>
       <nav class="text-links case-jump-links" aria-label="项目详情导航">
+        {project.slug === 'bear-c3' && <>
+          <a href="#materials">备料清单 ↓</a>
+          <a href="#downloads">开源下载 ↓</a>
+        </>}
         {project.slug === 'cyber-aquarium' && <>
           <a href={petPrism.page}>分光盒裁切生成器 →</a>
           <a href={aquariumV09.page}>复刻指南 →</a>
@@ -57,6 +62,7 @@ const stage = project.archiveOnly ? '历史档案' : `${project.stage} · ${stag
 
     <div class="project-detail-layout">
       <div class="project-narrative">
+        {project.slug === 'bear-c3' && <BearGuide repository={project.sources[0].href} version={project.release!} />}
         {details.notice && <aside class="case-notice"><strong>状态更新 · {details.verifiedAt}</strong><p>{details.notice}</p></aside>}
         {project.image && !hardware && <figure class="project-image">
           <img src={project.image} alt={`${project.title} 的项目配图`} loading="lazy" decoding="async" data-remote={project.image.startsWith('https://') ? true : undefined} />

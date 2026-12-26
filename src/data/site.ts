@@ -156,6 +156,22 @@ interface ProjectShowcaseCase {
 
 export const projectShowcaseCases: ProjectShowcaseCase[] = [
   {
+    title: '小熊故事机',
+    slug: 'bear-c3',
+    type: '开源项目',
+    category: '硬件开发',
+    year: '2026',
+    role: '外壳设计与装配',
+    access: 'R13d 外壳与装配资料已公开',
+    summary: '给一块现成的 ESP32-C3 无屏语音板穿上小熊外壳。七个零件一盘打印，喇叭藏在圆嘴后面，白色熊脸留给孩子上色。',
+    challenge: '上次做完赛博鱼缸，孩子妈妈希望下一件玩具能少一块屏幕。也有朋友觉得从头做电路太难，于是这次选了带喇叭和电池的成品语音板，把动手的重点放在外壳和装配上。',
+    solution: '从背面看，主板在左，电池托盘在右。先装喇叭和侧键，再让拨叉套住板边白色拨杆，主板元件面朝熊脸、USB 朝下。合盖前检查两档切换、按键回弹和线束位置。',
+    result: '样机经过装配和拨钮试配，最后选了叉口宽 1.75 mm 的 ⑥ 号拨钮。R13d 单色工程已完成切片，整盘复打、USB 延长线电气测试和按键耐久仍待验证。',
+    technologies: ['FreeCAD', 'FDM', 'PETG'],
+    platforms: ['ESP32-C3', 'Bambu P1S'],
+    resources: [{ kind: 'source', label: 'GitHub · 外壳与装配资料', href: 'https://github.com/LuoYaoSheng/lys-bear-c3' }],
+  },
+  {
     title: 'LYS Cyber Aquarium · 赛博鱼缸',
     slug: 'cyber-aquarium',
     type: '研发项目',

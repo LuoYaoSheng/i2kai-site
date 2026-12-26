@@ -1,0 +1,52 @@
+---
+interface Props {
+  repository: string;
+  version: string;
+}
+const { repository, version } = Astro.props;
+const assets = `${repository}/releases/download/${version}`;
+---
+<figure class="project-image">
+  <a href="/projects/bear-c3/01-assembled.png">
+    <img src="/projects/bear-c3/01-assembled.png" width="1920" height="1120" alt="小熊外壳正面、后盖和内部装配的 CAD 视图" />
+  </a>
+  <figcaption>CAD 装配图用颜色区分零件。公开的 3MF 为单色工程。</figcaption>
+</figure>
+
+<section class="case-section" id="materials">
+  <h2>备料清单</h2>
+  <p>选「常规单板不带屏＋电池＋喇叭」套装。对照照片检查板边拨杆和按键的位置。</p>
+  <a class="parts-photo" href="/projects/bear-c3/07-prototype-parts.jpg">
+    <img src="/projects/bear-c3/07-prototype-parts.jpg" width="2100" height="1575" alt="样机拆件实拍，含语音板、喇叭、电池、七个打印件、USB-C 接头和螺钉，点击看大图" />
+  </a>
+  <dl class="case-facts">
+    <div><dt>语音板</dt><dd>无屏 ESP32-C3 × 1，36 × 36 mm，孔距 26.6 mm</dd></div>
+    <div><dt>喇叭</dt><dd>A3413 × 1，34 × 13 × 7 mm，孔距 31.3 mm</dd></div>
+    <div><dt>电池</dt><dd>带保护的软包电池 × 1，托盘按 31 × 19 × 4 mm 设计。试装时确认电芯无挤压。</dd></div>
+    <div><dt>USB-C</dt><dd>双耳面板母座、短公头各 1 个，另备连接线。延长段需焊接，电气测试待完成。</dd></div>
+    <div><dt>紧固与绝缘</dt><dd>螺钉 15 颗、绝缘垫圈 2 只，另备绝缘衬垫、提带和端垫。规格见图册第 4 页。</dd></div>
+  </dl>
+  <p class="text-links"><a href="#downloads">查看打印文件与装配图册 ↓</a></p>
+</section>
+
+<section class="case-section" id="downloads">
+  <h2>{version} 开源下载</h2>
+  <p>打印用 3MF，装配时对照八页图册。调整尺寸可打开 FreeCAD 源文件。</p>
+  <ul class="plain-links files">
+    <li><a href={`${assets}/Bear-R13d-i2kai-P1S-A3413-Full-7-Dot6.3mf`}>整盘 3MF</a><span>单色 PETG · 七件</span></li>
+    <li><a href={`${assets}/Bear-R13-Assembly.pdf`}>装配图册 PDF</a><span>螺钉、走线与装配顺序</span></li>
+    <li><a href={`${repository}/blob/${version}/cad/A3413.FCStd`}>FreeCAD 源文件</a><span>外壳与装配体</span></li>
+    <li><a href={repository}>GitHub 仓库</a><span>LuoYaoSheng/lys-bear-c3</span></li>
+  </ul>
+  <p>Bambu P1S · 0.4 mm 喷嘴 · 0.2 mm 层高 · 纹理 PEI。单色切片预计约 3 小时，耗材约 74.4 g。</p>
+  <p class="entry-meta">外壳造型参考了 AI 生成的概念图，结构使用 FreeCAD 建模。开源范围为模型、建模脚本和装配资料。语音板与固件来自第三方。</p>
+</section>
+
+<style>
+  .parts-photo { display: block; margin-top: 1rem; }
+  .parts-photo img { max-height: 23rem; object-fit: contain; object-position: left; }
+  .files { margin-block: 1rem; }
+  .files li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; justify-content: space-between; padding-block: .65rem; border-bottom: 1px solid var(--rule); }
+  .files span { color: var(--muted); font-size: .88rem; }
+  .text-links, .entry-meta { margin-top: 1rem; }
+</style>

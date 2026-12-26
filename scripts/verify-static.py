@@ -95,7 +95,7 @@ for route in baseline['routes']:
         errors.append(f'lost original route {route}')
 old_project_routes = {route for route in baseline['routes'] if route.startswith('/showcase/') and route != '/showcase/'}
 new_project_routes = {
-    f'/showcase/{slug}/' for slug in ('queue-caller', 'modular-ai-robot-kit', 'esp32-c3-weather-station')
+    f'/showcase/{slug}/' for slug in ('queue-caller', 'modular-ai-robot-kit', 'esp32-c3-weather-station', 'bear-c3')
 }
 previous_routes = set(baseline['routes']) | new_project_routes | {'/series/'} | {
     f'/series/{slug}/' for slug in ('dorm-upgrade', 'fun-builds', 'open-experiments')
